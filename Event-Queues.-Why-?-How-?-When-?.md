@@ -8,6 +8,7 @@ Hmmm.. Lets put it in a more human language:
 There must be a mechanism that allows sharing data changes between instances -> **Event Queue**._
 
 ### Why not read data directly from database all the times ? 
+![](http://i.memeful.com/memes/MaKQDPd/Suspicious-Fry.jpg)
 
 1) Performance  
 * **~650** SQL requests are needed to start CMS 7.2 & show a Content Editor with caching enabled ( reading every item only once from database ). 
@@ -63,6 +64,8 @@ Every read row/event would be de-serialized, and replayed locally as remote one:
 ##EventQueue table structure  
      
 **EventQueue** table has following columns:  
+
+![](http://2.bp.blogspot.com/-ycoHy8EJiyc/VjneaI2q3oI/AAAAAAAAAFs/ZfJloAiX0KY/s1600/EQView%2BPM.jpg)
 * [Id] - not used, will be removed some day  
 * [EventType] & **[InstanceType]** - formed as [typeof() and GetType()](http://stackoverflow.com/questions/4537945/what-is-the-difference-of-getting-type-by-using-gettype-and-typeof)  
 * **[InstanceData] - Event data in JSON format**  
@@ -77,3 +80,10 @@ Every read row/event would be de-serialized, and replayed locally as remote one:
 2. Keeping a lot of data in each row is painful for MSSQL  
 3. Keeping an excessive amount of records in frequently requested table is a bad idea  
 4. Using relational database engine for simple operations with non-relational data (that could be done by free database engines) reduces the possibility of [horizontal scaling](https://en.wikipedia.org/wiki/Scalability)
+
+# Possible pitfalls 
+
+1. Events could are raised by all threads of all Sitecore instances, whereas processing is done in a single thread. Thus a delay between adding a remote event, and processing could grow during bulk content updates ( f.e. massive publishing ).  
+As a result, an obsolete data could stay in caches for a while till removed.
+2. An event/row can be removed by cleanup task before processed by all instances, thus Sitecore restart & index rebuild would be needed.  
+3. Having too many records in a table could cause cleanup task to fail with timeout, and consume a lot of resources for reading data.
