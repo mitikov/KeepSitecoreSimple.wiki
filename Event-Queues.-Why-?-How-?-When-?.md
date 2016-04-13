@@ -24,7 +24,7 @@ We need to keep track of modifications to update search indexes, thus a sort of 
 ### Why not service, but database ?
 
 1. Indexes are so easy get outdated by missing even a single notification from service ( either network issues, or Sitecore down time )  
-2. Service would require connection between Sitecore instances, and would add extra requirement to a system, and break existing ones ( [3.2 Isolating the CM and CD Environments] (https://sdn.sitecore.net/upload/sitecore7/70/scaling_guide_sc70_a4.pdf) )
+2. Service would require connection between Sitecore instances, and would break existing ones ([3.2 Isolating the CM and CD Environments] (https://sdn.sitecore.net/upload/sitecore7/70/scaling_guide_sc70_a4.pdf))
 
 ## How does it work?  
 
@@ -32,7 +32,7 @@ Every Sitecore instance would request fresh rows (raised by other instances & st
 
 The last processed stamp (updated once in 10 seconds) is stored in **Properties** table ( key/value storage ) with _EQStamp_InstanceName_ pattern as a plain number.  
 
-If no prev. stamp is found during Sitecore start, only 10 minutes-old events would be processed. 
+If stamp is NOT found, only 10 minutes-old events would be processed. 
 
 Every read row/event would be de-serialized, and replayed locally as remote one:
 * Saving an item locally would result in an **item:saved** event on a local instance, and **item:saved:remote** event to be replayed on other instances
@@ -68,10 +68,10 @@ Every read row/event would be de-serialized, and replayed locally as remote one:
 * **[InstanceData] - Event data in JSON format**  
 * [InstanceName] - which instance raised an event  
 * [RaiseLocally] & [RaiseGlobally] - bit flags, I`ve never seen RaiseLocally true  
-* **[Stamp] - monotonously increasing number**  
+* **[Stamp] - monotonously increasing number no find new rows**  
 * **[Created] & [UserName] - nothing to add to the self-descriptive column name**  
 
-### Pitfalls caused by using database  
+## Pitfalls caused by using database  
 
 1. Removing obsolete data from the table can be tricky, as could require a table lock  
 2. Keeping a lot of data in each row is painful for MSSQL  
