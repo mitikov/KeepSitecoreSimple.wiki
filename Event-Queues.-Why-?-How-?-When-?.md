@@ -81,9 +81,9 @@ Every read row/event would be de-serialized, and replayed locally as remote one:
 3. Keeping an excessive amount of records in frequently requested table is a bad idea  
 4. Using relational database engine for simple operations with non-relational data (that could be done by free database engines) reduces the possibility of [horizontal scaling](https://en.wikipedia.org/wiki/Scalability)
 
-# Possible pitfalls 
+# Potential pitfalls
 
 1. Events could are raised by all threads of all Sitecore instances, whereas processing is done in a single thread. Thus a delay between adding a remote event, and processing could grow during bulk content updates ( f.e. massive publishing ).  
 As a result, an obsolete data could stay in caches for a while till removed.
 2. An event/row can be removed by cleanup task before processed by all instances, thus Sitecore restart & index rebuild would be needed.  
-3. Having too many records in a table could cause cleanup task to fail with timeout, and consume a lot of resources for reading data.
+3. Having too many records in a table could cause cleanup task to fail with timeout, and would keep consuming more and more resources.
