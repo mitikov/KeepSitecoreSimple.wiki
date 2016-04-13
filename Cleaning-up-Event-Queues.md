@@ -75,6 +75,8 @@ On the one hand, the more records you store, the less chances you get to remove 
 On the other hand, excessive data brings performance costs that can be avoided.
 
 The good pick would be to **find longest running operation, and multiply the duration by 1.5 factor to be on the safe side.**
+
+### Notes
 OnPublishEndAsync strategy has threshold parameter (100 000 by default) and will trigger a full index rebuild when number of changes higher than predefined.  
 
 So it would be enough to measure the time it takes in your solution to generate 100 000 rows by publish, and multiply the value by 1.5 factor to add margin for a real life scenarios.
