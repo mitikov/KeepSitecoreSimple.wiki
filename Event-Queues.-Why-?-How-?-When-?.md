@@ -18,6 +18,14 @@ There must be a mechanism that allows sharing data changes between instances -> 
 2) Maintaining search indexes  
 * Each instance has own indexes folder which needs to be updated according to data changes when OOB Lucene-based indexes are used.  
 
+Reading data directly from database on every call is too costly, so cannot go further without caching...  
+We need to keep track of modifications to update search indexes, thus a sort of storage is needed anyway.
+
+### Why not service, but database ?
+
+1. Indexes are so easy get outdated by missing even a single notification from service ( either network issues, or Sitecore down time )  
+2. Service would require connection between Sitecore instances, and would add extra requirement to a system, and break existing ones ( [3.2 Isolating the CM and CD Environments] (https://sdn.sitecore.net/upload/sitecore7/70/scaling_guide_sc70_a4.pdf) )
+
 ## How does it work?  
 
 Every Sitecore instance would request fresh rows (raised by other instances & stamp higher than last processed) from **EventQueue** table in every content database (f.e. master, core, web) every **2 seconds**.  
@@ -62,13 +70,6 @@ Every read row/event would be de-serialized, and replayed locally as remote one:
 * [RaiseLocally] & [RaiseGlobally] - bit flags, I`ve never seen RaiseLocally true  
 * **[Stamp] - monotonously increasing number**  
 * **[Created] & [UserName] - nothing to add to the self-descriptive column name**  
-
-
-
-### Why table, not service ?
-
-1. Indexes are so easy get outdated by missing even a single notification from service ( either network issues, or Sitecore down time )  
-2. Service would require connection between Sitecore instances, and would add extra requirement to a system, and break existing ones ( [3.2 Isolating the CM and CD Environments] (https://sdn.sitecore.net/upload/sitecore7/70/scaling_guide_sc70_a4.pdf) )
 
 ### Pitfalls caused by using database  
 
