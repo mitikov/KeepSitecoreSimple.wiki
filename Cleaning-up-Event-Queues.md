@@ -44,7 +44,29 @@ Many threads can populate Event Queue table at a time:
 
 However Event Queue processing is done in one thread only, thus a processing delay could be introduced.
 
-The following SQL can be used to see the current delay.  
+The following SQL can be used to see the current delay :
+
+> SELECT SUBSTRING(p.[Key],9,100) AS **[Instance]**,  
+CONVERT(BINARY(8), CAST(CAST(p.[Value] AS NVARCHAR(10)) AS int )) AS **[LastProcessedStamp]**,  
+(SELECT COUNT(\*) FROM [EventQueue] WHERE [Stamp] > CONVERT(INT, CAST(p.[Value] AS NVARCHAR(8)))) AS **[TODO]**,  
+ (CASE WHEN (q.[Created] is null) THEN  
+  ( 
+  CONVERT(VARCHAR(24),(SELECT MAX([Created])-MIN([Created]) FROM EventQueue),20) )  
+  ELSE  
+ CONVERT(VARCHAR(24),(SELECT top(1) [Created] AS TopCreated FROM EventQueue order by [Stamp] desc) - (q.[Created]),20)  
+END  ) AS **[ProcessingDelay]**,  
+ SUBSTRING(q.[EventType],0, CHARINDEX(',',q.[EventType])) AS **[LastEventType]**,  
+ q.[InstanceName] as **[RaisedByInstance]**,  
+ q.[UserName] as **[RaisedByUser]**,  
+ q.[Created] as **[RaisedTime]**,  
+ q.[InstanceData] as **[LastEventData]**,  
+ q.[Id] as **[LastEqID]**  
+FROM  Properties p  
+FULL join EventQueue q  
+ON q.[Stamp] = CONVERT(BINARY(8), CAST(CAST(p.[Value] AS NVARCHAR(10)) AS int ))  
+WHERE p.[Key] LIKE 'EQStamp%'  
+order by TODO
+
 **ProcessingDelay** column shows ~how much time would it take to show just published content.
 
 ### Finding an optimal value for cleanup interval
