@@ -68,7 +68,7 @@ Every read row/event would be de-serialized, and replayed locally as remote one:
 * **[InstanceData] - Event data in JSON format**  
 * [InstanceName] - which instance raised an event  
 * [RaiseLocally] & [RaiseGlobally] - bit flags, I`ve never seen RaiseLocally true  
-* **[Stamp] - monotonously increasing number no find new rows**  
+* **[Stamp] - monotonously increasing number to find new rows**  
 * **[Created] & [UserName] - nothing to add to the self-descriptive column name**  
 
 ## Pitfalls caused by using database  
