@@ -43,7 +43,7 @@ In order **not** to sink in large volume of information, a simple set of steps m
 
   Each modern application has caching layers, security providers, database layer. Thus overall performance varies on different factors. We should take a few profiles to get averaged values. 
 
-## Demo. My life is to short to wait for a Workbox to open
+## Demo: My life is to short to wait for a Workbox to open
 
 ### Action plan
 
