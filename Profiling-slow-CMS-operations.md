@@ -1,15 +1,15 @@
 ## Complaining
 I have heard a lot of people complaining about slow applications.
 
+Is there a way to find what causes slowness, or our destiny is to to listen to complains all life ? 
 
-Is there a way to find what causes slowness, or our destiny is to to listen to complains all life ?
 How can we track the culprit of the sluggish functioning ?
 
 ![slow applications](https://cloud.githubusercontent.com/assets/14172414/15286429/953029b0-1b8f-11e6-941c-f90cdbe31a54.jpg)
 
 
 
-## Promise
+## Promise to try
 We can give a shot using [dotTrace .NET Performance Profiler](https://www.jetbrains.com/profiler/).
 
 
@@ -29,7 +29,9 @@ In order **not** to sink in large volume of information, a simple set of steps m
 
 1. **Profile session must be as short as possible to avoid capturing other application noise.**
 
-  Chances are high that among dozens of threads running simultaneously, you are only interested in one thread output. Please also take into account that thread would be most likely returned to threadpool, and get a new task for processing.
+  Chances are high that among dozens of threads running simultaneously, you are only interested in one thread output. 
+
+  Please also take into account that thread would be most likely returned to Threadpool, and get a new task for processing. Thus stopping profile just after slow operation is over is mission-critical.
 
 2. **Profile session must have only one logical operation.**
 
@@ -38,6 +40,7 @@ In order **not** to sink in large volume of information, a simple set of steps m
   A good scenario is "_My life is to short to wait for a Workbox to open_", and we`ll have a related demo later.
 
 3. **Same scenario should be profiled a few times**
+
   Each modern application has caching layers, security providers, database layer. Thus overall performance varies on different factors. We should take a few profiles to get averaged values. 
 
 ## Demo. My life is to short to wait for a Workbox to open
@@ -70,7 +73,7 @@ In order **not** to sink in large volume of information, a simple set of steps m
 
 ### Video for more details
 
-![youtube_Sitecore_dotTrace](https://img.youtube.com/vi/o9vHM89dtf0/0.jpg)](https://www.youtube.com/watch?v=o9vHM89dtf0)
+[![youtube_Sitecore_dotTrace](https://img.youtube.com/vi/o9vHM89dtf0/0.jpg)](https://www.youtube.com/watch?v=o9vHM89dtf0)
 
 ## Analyzing Results
 
@@ -89,3 +92,5 @@ A "Workbox" text filter was applied (CTRL+F) to find a needed thread among all.
 ## Conclusion
 
 DotTrace is a powerful application, but only when used wisely. It will help you to get insights on application internals and will allow you to test performance of different code variations.
+
+It introduces an application overheat, thus be ready to get higher timings during profiling than in real life.
