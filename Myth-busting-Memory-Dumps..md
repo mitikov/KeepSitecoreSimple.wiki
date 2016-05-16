@@ -14,6 +14,11 @@ Form a single memory dump we can see:
 * Why exact object is not picked by Garbage Collector
 * Current exception ( if any )
 
+However a translator that will transform binary data into human-understandable entities is needed.
+
+
+.NET Framework "clr.dll" and "sos.dll" assemblies of same version as on machine that produced memory snapshot are needed. Luckily can be collected by [SSPG .NET Framework assemblies](https://marketplace.sitecore.net/en/Modules/Sitecore_Support_Package_Generator.aspx), or manually from `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\` folder.
+
 ### FAQ
 **Q:** Can I find out why my solution is slow from a single snapshot ? 
 
@@ -21,6 +26,12 @@ Form a single memory dump we can see:
 
 Having 2 snapshots would allow to find a thread that had taken most of all CPU time, and start investigating its call stack.
 
+***
+
 **Q:** Can I check cache statistics ? 
 
 **ANSWER** If a cache is based on an Object, than yes. Typically caches are based on Hashtables, or Concurrent collections, thus finding a correct collection object instance and examine its state can bring needed information.
+
+***
+
+**Q:** How can I open file manually ?
