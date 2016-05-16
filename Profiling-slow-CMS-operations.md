@@ -79,7 +79,7 @@ In order **not** to sink in large volume of information, a simple set of steps m
 
 The amount of time spend for slow operation is usually an aggregation of many fast operations, as in our case:
 
-![NumberOfCalls](https://cloud.githubusercontent.com/assets/14172414/15286300/cbeb250a-1b8e-11e6-83fe-34c85c1052f5.jpg)
+[![NumberOfCalls](https://cloud.githubusercontent.com/assets/14172414/15286300/cbeb250a-1b8e-11e6-83fe-34c85c1052f5.jpg)](https://cloud.githubusercontent.com/assets/14172414/15286300/cbeb250a-1b8e-11e6-83fe-34c85c1052f5.jpg)
 
 A "Workbox" text filter was applied (CTRL+F) to find a needed thread among all.
 
