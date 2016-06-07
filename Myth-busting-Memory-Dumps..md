@@ -1,37 +1,85 @@
 # What is that ?
 
-User-mode memory dump is a snapshot of a single process. It contains selected data records: full or partial (filtered) process memory; list of the threads with their call stacks and state (such as registers or TEB); information about handles to the kernel objects; list of loaded and unloaded libraries.
+User-mode memory dump is a `snapshot of a single process`. It contains selected data records:
 
-## What can be seen there ?
+* Full or partial (filtered) process memory;
+
+* List of the threads with their call stacks and state (such as registers or TEB);
+
+* Information about handles to the kernel objects; list of loaded and unloaded libraries.
+
+## What does it mean in human-friendly manner?
+
 
 Form a single memory dump we can see:
-* Threads call stacks
-* Time taken by thread in user/kernel modes
-* Thread stack objects
+* Threads call stacks  -> `what does each thread do`
+* Time taken by thread in user/kernel modes -> `how much time did thread consumed in total since created`
+* Thread stack objects -> `variables that were not optimized`
 * Objects count by types
-* Exact object properties ( like sting values )
-* Who is waiting or owns Monitors ( [C# locks](https://msdn.microsoft.com/en-us/library/c5kehkcz.aspx) )
-* Why exact object is not picked by Garbage Collector
+* Exact object fields -> `like sting values, pointers to other objects and so on`
+* Who is waiting or owns Monitors ( [C# locks](https://msdn.microsoft.com/en-us/library/c5kehkcz.aspx) ) -> `threads waiting to lock(some_object)`
+* Why exact object is not picked by Garbage Collector -> `who references an object and acts as a GC root`
 * Current exception ( if any )
 
-However a translator that will transform binary data into human-understandable entities is needed.
+To get all that useful information a translator that will transform binary data into human-understandable entities is needed.
 
 
-.NET Framework "clr.dll" and "sos.dll" assemblies of same version as on machine that produced memory snapshot are needed. Luckily can be collected by [SSPG .NET Framework assemblies](https://marketplace.sitecore.net/en/Modules/Sitecore_Support_Package_Generator.aspx), or manually from `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\` folder.
+.NET Framework `"clr.dll"` and `"sos.dll"` assemblies of same version as on machine that produced memory snapshot are needed. 
+
+Luckily can be collected by [SSPG .NET Framework assemblies](https://marketplace.sitecore.net/en/Modules/Sitecore_Support_Package_Generator.aspx), or manually from `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\` folder.
 
 ### FAQ
+
 **Q:** Can I find out why my solution is slow from a single snapshot ? 
 
  **ANSWER**: NO. At least 2 memory snapshots collected in near interval can give a clue.
 
-Having 2 snapshots would allow to find a thread that had taken most of all CPU time, and start investigating its call stack.
+![busted](https://cloud.githubusercontent.com/assets/14172414/15852879/6017658e-2cd5-11e6-8091-68cf1cf18991.jpg)
+
+Having 2 snapshots would allow to find a thread that had taken most of all CPU time, and start investigating its call stack. 
+
+However it still could be not enough:
+* There is no `suspicious` thread that have consumed far more time than others
+* A most time consuming thread does nothing in both snapshots
 
 ***
 
 **Q:** Can I check cache statistics ? 
 
-**ANSWER** If a cache is based on an Object, than yes. Typically caches are based on Hashtables, or Concurrent collections, thus finding a correct collection object instance and examine its state can bring needed information.
+**ANSWER** If a cache is based on an Object, than **YES**. 
+
+Typically caches are based on Hashtables, or Concurrent collections, thus finding a correct collection object instance and examine its state can bring needed information.
+
+![cache_size](https://cloud.githubusercontent.com/assets/14172414/15853999/295e426a-2cda-11e6-8a76-114986f256b6.jpg)
+
+You can also try to get actual cache object size via [ObjSize](https://msdn.microsoft.com/en-us/library/bb190764(v=vs.110).aspx) `SOS` command, but it is so sloooww on large snapshots =/
 
 ***
 
 **Q:** How can I open file manually ?
+
+**ANSWER** YES, but you will need to have:
+
+1. Windows debugger aka [WinDBG](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063(v=vs.85).aspx). Good post [HowTo Install it](http://kate-butenko.blogspot.my/2012/06/how-to-install-windbg.html)
+2. .NET Framework `"clr.dll"` and `"sos.dll"` assemblies of same version as on machine that produced memory snapshot
+3. [Symbols for debugging](https://msdn.microsoft.com/en-us/library/windows/desktop/ee416588(v=vs.85).aspx)
+4. [Sosex debugging extension](http://www.stevestechspot.com)
+
+Once all the needed is obtained, you can start WinDBG -> drag&drop memory file.
+
+I use following code snipped to configure the debugger for me:
+
+`.load [path_to_clr.dll];.load [path_to_sos.dll];.sympath "c:\symbols\"; .symfix+;.reload;.load c:\sosex`
+
+Here how output may look like:
+
+
+![openingmd](https://cloud.githubusercontent.com/assets/14172414/15854914/10d7f79a-2cdf-11e6-8c79-d1415c8aa6de.jpg)
+
+Life can bring us [lotsa surprises with opening snapshots](http://kate-butenko.blogspot.my/2012/06/issues-on-opening-dumps.html), so do not expect all be that easy...
+
+It will take a few ages to download symbols to sympath initially, be patient.
+
+![patience](https://cloud.githubusercontent.com/assets/14172414/15855048/d9c9d63c-2cdf-11e6-92e0-9316b262a411.png)
+
+***
