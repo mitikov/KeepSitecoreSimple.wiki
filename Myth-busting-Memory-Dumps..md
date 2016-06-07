@@ -90,6 +90,6 @@ It will take a few ages to download symbols to sympath initially, be patient.
 
 **Q:** What commands should I execute?
 
-[Cheat sheet](https://theartofdev.com/windbg-cheat-sheet/), and [MSDN](https://msdn.microsoft.com/en-us/library/bb190764(v=vs.110).aspx) should you use wisely.
+[Cheat sheet](https://theartofdev.com/windbg-cheat-sheet/), and [MSDN](https://msdn.microsoft.com/en-us/library/bb190764(v=vs.110).aspx) should you use wisely. Tons of commands there are.
 
 Practice and patience will help you to become a Jedi :)
