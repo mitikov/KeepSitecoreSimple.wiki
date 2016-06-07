@@ -13,7 +13,7 @@ User-mode memory dump is a `snapshot of a single process`. It contains selected 
 
 Form a single memory dump we can see:
 * Threads call stacks  -> `what does each thread do`
-* Time taken by thread in user/kernel modes -> `how much time did thread consumed in total since created`
+* Time taken by thread in user/kernel modes -> `how much time did thread consume in total since created`
 * Thread stack objects -> `variables that were not optimized`
 * Objects count by types
 * Exact object fields -> `like sting values, pointers to other objects and so on`
