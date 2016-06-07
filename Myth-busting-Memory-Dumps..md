@@ -1,6 +1,6 @@
 # What is that ?
 
-User-mode memory dump is a `snapshot of a single process`. It contains selected data records:
+[User-mode memory dump](https://en.wikipedia.org/wiki/Core_dump#User-mode_memory_dumps) is a `snapshot of a single process`. It contains selected data records:
 
 * Full or partial (filtered) process memory;
 
