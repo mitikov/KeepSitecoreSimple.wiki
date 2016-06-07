@@ -48,6 +48,8 @@ However it still could be not enough:
 
 **ANSWER** If a cache is based on an Object, than **YES**. 
 
+![confirmed](https://cloud.githubusercontent.com/assets/14172414/15855312/55dd62ce-2ce1-11e6-8373-edfaca5bd049.jpg)
+
 Typically caches are based on Hashtables, or Concurrent collections, thus finding a correct collection object instance and examine its state can bring needed information.
 
 ![cache_size](https://cloud.githubusercontent.com/assets/14172414/15853999/295e426a-2cda-11e6-8a76-114986f256b6.jpg)
@@ -56,9 +58,11 @@ You can also try to get actual cache object size via [ObjSize](https://msdn.micr
 
 ***
 
-**Q:** How can I open file manually ?
+**Q:** I can open memory dump file manually, is that true ?
 
-**ANSWER** YES, but you will need to have:
+![confirmed](https://cloud.githubusercontent.com/assets/14172414/15855312/55dd62ce-2ce1-11e6-8373-edfaca5bd049.jpg)
+
+**ANSWER** YES, but you will need:
 
 1. Windows debugger aka [WinDBG](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063(v=vs.85).aspx). Good post [HowTo Install it](http://kate-butenko.blogspot.my/2012/06/how-to-install-windbg.html)
 2. .NET Framework `"clr.dll"` and `"sos.dll"` assemblies of same version as on machine that produced memory snapshot
@@ -83,3 +87,9 @@ It will take a few ages to download symbols to sympath initially, be patient.
 ![patience](https://cloud.githubusercontent.com/assets/14172414/15855048/d9c9d63c-2cdf-11e6-92e0-9316b262a411.png)
 
 ***
+
+**Q:** What commands should I execute?
+
+[Cheat sheet](https://theartofdev.com/windbg-cheat-sheet/), and [MSDN](https://msdn.microsoft.com/en-us/library/bb190764(v=vs.110).aspx) should you use wisely.
+
+Practice and patience will help you to become a Jedi :)
