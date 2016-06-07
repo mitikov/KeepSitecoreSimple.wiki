@@ -19,4 +19,10 @@ As soon as PublishEnd event is raised, it will read new (larger stamp than last 
 
 The last processes stamp is stored in `core->properties` table **by default**, however it is [not recommended in high-loaded solutions](https://kb.sitecore.net/articles/930920)
 
-It is better to store that index metadata on the file system (data\indexes\properties\ ).
+It is better to store that index metadata on the file system (data\indexes\properties\) as per solution in aforementioned article, which is included into [CMS 7.2 U5 ref. 417664](https://sdn.sitecore.net/products/sitecore%20v5/sitecore%20cms%207/releasenotes/changelog.aspx)
+
+### How can I check that strategy updates index ?
+
+* The difference between `index.Summary.LastUpdatedTimestamp` and latest event in Event Queue (`database.RemoteEvents.Queue.GetLastEvent()`) is way **toooo** big, and there is no massive publish operation going on
+
+* There are no running/queued index update jobs reported by [Jobs Viewer, part of CMS Administration component](https://marketplace.sitecore.net/Modules/ExperienceContentManagementAdministration.aspx)
