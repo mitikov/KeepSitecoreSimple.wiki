@@ -1,6 +1,6 @@
 A memory dump represents all memory taken by the process at a set of time.
 
-Since user code (modules/[assemblies](https://en.wikipedia.org/wiki/Assembly_(CLI))) to be executed must be loaded into process, there should be a chance to find them in a snapshot.
+Since user code (modules/[assemblies](https://en.wikipedia.org/wiki/Assembly_(CLI))) must be loaded into process to be executed, there should be a chance to find them in a snapshot.
 
 ## Getting started
 
@@ -23,4 +23,4 @@ The script would enumerate the modules loaded into the process, and will save th
 ## Comments
 
 1. The command does **not** differentiate between _native_ and _managed_ assemblies, so will save all
-1. ASP.NET will dynamically compile code into modules, thereby dynamically assemblies would also be saved
+1. ASP.NET will dynamically compile code into modules, thereby dynamically generated assemblies would also be saved
