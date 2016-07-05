@@ -97,3 +97,13 @@ As .NET Framework files would be a part of Windows Updates, you can try to [find
 The resulting folders would have needed assemblies named like: `clr_dll_amd64` -> should rename to `clr.dll`
 
 You will need to find needed ones taking CPU architecture and bitness into account.
+
+### Launch DebugDiag Analysis first
+
+[DebugDiag](https://www.microsoft.com/en-us/download/details.aspx?id=49924) tool ships with **DebugDiag Analysis** tool that can bring a brief summary of the snapshot, thereby saving tons of your time.
+
+### You can write C# code to perform some operations automatically
+
+[ClrMD](https://www.nuget.org/packages/Microsoft.Diagnostics.Runtime) is a set of advanced APIs for programmatically inspecting a crash dump of a .NET program much in the same way that the SOS Debugging Extensions (SOS) do. This allows you to write automated crash analysis for your applications as well as automate many common debugger tasks.
+
+This is huge area that will not fit this post.
