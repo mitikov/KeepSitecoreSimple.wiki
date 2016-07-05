@@ -62,29 +62,7 @@ You can also try to get actual cache object size via [ObjSize](https://msdn.micr
 
 ![confirmed](https://cloud.githubusercontent.com/assets/14172414/15855312/55dd62ce-2ce1-11e6-8373-edfaca5bd049.jpg)
 
-**ANSWER** YES, but you will need:
-
-1. Windows debugger aka [WinDBG](https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063(v=vs.85).aspx). Good post [HowTo Install it](http://kate-butenko.blogspot.my/2012/06/how-to-install-windbg.html)
-2. .NET Framework `"clr.dll"` and `"sos.dll"` assemblies of same version as on machine that produced memory snapshot
-3. [Symbols for debugging](https://msdn.microsoft.com/en-us/library/windows/desktop/ee416588(v=vs.85).aspx)
-4. [Sosex debugging extension](http://www.stevestechspot.com)
-
-Once all the needed is obtained, you can start WinDBG -> drag&drop memory file.
-
-I use following code snipped to configure the debugger for me:
-
-`.load [path_to_clr.dll];.load [path_to_sos.dll];.sympath "c:\symbols\"; .symfix+;.reload;.load c:\sosex`
-
-Here how output may look like:
-
-
-![openingmd](https://cloud.githubusercontent.com/assets/14172414/15854914/10d7f79a-2cdf-11e6-8c79-d1415c8aa6de.jpg)
-
-Life can bring us [lotsa surprises with opening snapshots](http://kate-butenko.blogspot.my/2012/06/issues-on-opening-dumps.html), so do not expect all be that easy...
-
-It will take a few ages to download symbols to sympath initially, be patient.
-
-![patience](https://cloud.githubusercontent.com/assets/14172414/15855048/d9c9d63c-2cdf-11e6-92e0-9316b262a411.png)
+**ANSWER** YES, [more details can be found here.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Opening-Memory-Snapshots-generated-on-other-machines-locally)
 
 ***
 
