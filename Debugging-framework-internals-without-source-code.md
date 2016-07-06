@@ -10,6 +10,9 @@ From framework development team it looks like:
 
  `No, you do not do it right. Your data hits this sanity check in 67th line and returns Null as incorrect input.`
 
+![im-right-youre-wrong](https://cloud.githubusercontent.com/assets/14172414/16614654/fbee3dc6-43a4-11e6-8515-a5b2497635f0.jpg)
+
+
 If only a developer that ran into a problem could [debug](https://en.wikipedia.org/wiki/Debugging) framework code execution step-by-step as if it was his own =\
 
 ## What stops us from debugging ?
