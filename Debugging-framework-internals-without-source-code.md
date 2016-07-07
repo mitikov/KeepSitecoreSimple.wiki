@@ -1,6 +1,6 @@
 ## Problem
 
-Getting unexpected results produced by frameworks (f.e. parsing data and getting `Null`) is a common thing nowadays.
+Getting unexpected results produced by frameworks (f.e. parsing data and getting `null`) is a common thing nowadays.
 
 From a developer perspective it looks like:
 
@@ -33,7 +33,7 @@ You can either use free [dotPeek](https://www.jetbrains.com/decompiler/features/
 
 ![dotpeek_right_reference](https://cloud.githubusercontent.com/assets/14172414/16612795/6628d606-439b-11e6-9971-b67b587cc44a.jpg)
 
-Picking a different version then referenced in VS project will not allowed the re-generated PDB to be loaded during debugging.
+Picking a different version than referenced in VS project will not allow re-generated PDB to be loaded during debugging.
 
 ***
 
