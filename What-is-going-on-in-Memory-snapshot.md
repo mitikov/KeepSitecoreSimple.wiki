@@ -54,4 +54,10 @@ We can see 2 main entities:
 * [SqlCommand](http://referencesource.microsoft.com/#System.Data/System/Data/SqlClient/SqlCommand.cs) processed now, the SQL query text will be in **_commandText** object field ( `!mdt 0000006041932830` )
 * [TdsParser](http://referencesource.microsoft.com/#System.Data/System/Data/SqlClient/TdsParser.cs) -  (`!mdt 000000633eaab3d0`) has `_connHandler` field which holds [internal connection information](http://referencesource.microsoft.com/#System.Data/System/Data/SqlClient/SqlInternalConnectionTds.cs) (`!mdt 000000633eaab128`). It has `_createTime` property that would show when connection was created, and many other useful information.
 
+### Results
+
 By combining an output of `SQL Command` and `TdsInternalConnection` we get an understanding which command & for how long is being executed by the time snapshot was generated.
+
+We can optimize our code (if possible) to avoid calling DB thanks to callstack seen. 
+
+Same approach is valid for different database engines, however actual objects to inspect should be picked up via analysis of database provider code internals via [reverse-engineering tools](ilspy.net).
