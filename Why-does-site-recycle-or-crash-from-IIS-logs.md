@@ -26,7 +26,7 @@ We will use embedded into Windows [Event Viewer Application](https://technet.mic
 
 The Event Viewer UI would be like:
 
-![analyzing_application_logs](https://cloud.githubusercontent.com/assets/14172414/17887377/c208ab26-6958-11e6-9094-05354ded53e7.jpg)
+[![analyzing_application_logs](https://cloud.githubusercontent.com/assets/14172414/17887377/c208ab26-6958-11e6-9094-05354ded53e7.jpg)](https://cloud.githubusercontent.com/assets/14172414/17887377/c208ab26-6958-11e6-9094-05354ded53e7.jpg))
 
 One will get old analyzing tons of records **without** filters.
 
@@ -41,6 +41,8 @@ I recommend to show records logged during `Last 12 hours`, all but `Verbose` Eve
 
 **HINT** use `Page Up/Down` keyboard buttons to avoid spending a few minutes on scrolling.
 
+## Results
+
 Checking 4 records one by one from image has narrowed the problem to the following exception:
 
 >Exception: System.Exception
@@ -49,7 +51,7 @@ Checking 4 records one by one from image has narrowed the problem to the followi
 
 >StackTrace:    at SitecoreUtils.StartupProcessor.<NotWorkingOnTuesdays>b__7(Object o) in e:\8.2\code\Sitecore\Custom\SitecoreUtils\StartupProcessor.cs:line 92
 
-We can inspect `StartupProcessor` code more precisely, find faulting code, and become a white knight who resolved complicated problem.
+We can inspect `StartupProcessor` code more precisely, find faulting code (why did strike take place on Tuesday), and become a white knight who resolved complicated problem.
 
 ### Check System Event Logs if Application did not help you
 
