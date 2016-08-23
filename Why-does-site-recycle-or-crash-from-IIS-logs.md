@@ -26,7 +26,7 @@ We will use embedded into Windows [Event Viewer Application](https://technet.mic
 
 The Event Viewer UI would be like:
 
-[![analyzing_application_logs](https://cloud.githubusercontent.com/assets/14172414/17887377/c208ab26-6958-11e6-9094-05354ded53e7.jpg)](https://cloud.githubusercontent.com/assets/14172414/17887377/c208ab26-6958-11e6-9094-05354ded53e7.jpg))
+[![analyzing_application_logs](https://cloud.githubusercontent.com/assets/14172414/17887377/c208ab26-6958-11e6-9094-05354ded53e7.jpg)](https://cloud.githubusercontent.com/assets/14172414/17887377/c208ab26-6958-11e6-9094-05354ded53e7.jpg)
 
 One will get old analyzing tons of records **without** filters.
 
