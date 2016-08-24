@@ -109,18 +109,16 @@ Non of our time-consuming threads are system. It means user code provokes CPU us
 
 ### NOTES
 
-In applications that produce high memory pressure ( a lot of allocations & tons of short lived objects ), GC threads would take noticeable CPU time.
+[GC threads](https://msdn.microsoft.com/en-us/library/ee787088(v=vs.110).aspx#workstation_and_server_garbage_collection) would take noticeable CPU time in applications that produce high memory pressure ( a lot of allocations & tons of short lived objects ).
 
 The more objects stay in RAM, the more difficulty it gets for GC to cleanup.
-
-Thereby high CPU is expected in applications with aggressive RAM usage once in a while. 
 
 ### Examine suspects one by one
 
 We need go to check call stacks for threads one by one ( via `!clrstack` or `!mk` (sosex) ), and check if same operation is being executed:
 [![comparing_callstacks](https://cloud.githubusercontent.com/assets/14172414/17921428/4f8adb8c-6a0c-11e6-8dd8-331f9aa9034e.jpg)](https://cloud.githubusercontent.com/assets/14172414/17921428/4f8adb8c-6a0c-11e6-8dd8-331f9aa9034e.jpg)
 
-Yes! Same operation and same object :) Although this is a thread without information who launched it, we can find who else  points to the same object via `!gcroot` command:
+Yes! Same operation and same object :) Although this is a thread without information who launched it, we can find who prevents an object from being collected via `!gcroot` command:
 
 [![gcroot](https://cloud.githubusercontent.com/assets/14172414/17921900/cbaae462-6a0e-11e6-910e-9b667bdec825.jpg)](https://cloud.githubusercontent.com/assets/14172414/17921900/cbaae462-6a0e-11e6-910e-9b667bdec825.jpg)
 
