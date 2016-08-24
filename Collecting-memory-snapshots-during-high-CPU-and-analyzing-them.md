@@ -18,15 +18,15 @@ We have a right to know why !
 
 **C)** Gonna check how much CPU time did each thread spend, and find one what threads have high increment between snapshots.
 
-**D)** Will see if threads are system ( like GC ), or user threads ( like [ThreadPool worker threads](https://msdn.microsoft.com/en-us/library/0ka9477y(v=vs.110).aspx) )
+**D)** Will see if threads are system ( like GC ), or user threads ( like [ThreadPool worker threads](https://msdn.microsoft.com/en-us/library/0ka9477y(v=vs.110).aspx) ).
 
-**E)** Will compare call stacks of the most CPU time consuming threads in both snapshots
+**E)** Will compare call stacks of the most CPU time consuming threads in both snapshots.
 
 ## Memory dump collection part
 
 ### Configuring ProcDump
 
-We are going to launch it with following args:
+The **ProcDump** is a powerful and lightweight tool by Sysinternals. We are going to launch it with following args:
 
 `procdump64.exe -c 80 -s 2 -ma w3wp.exe -w -n 3`
 
@@ -59,7 +59,7 @@ The **exact** process would be monitored. Do not expect snapshots once **another
 
 Please refer to [Opening Memory Snapshots generated on other machines locally](https://github.com/mitikov/KeepSitecoreSimple/wiki/Opening-Memory-Snapshots-generated-on-other-machines-locally) article in order to load snapshots into WinDbg.
 
-Open a few instances of WinDbg (half of the screen per instance) with different memory snapshots. 
+Open a few instances of WinDbg with different memory snapshots.
 
 ### Getting time-related information
 
