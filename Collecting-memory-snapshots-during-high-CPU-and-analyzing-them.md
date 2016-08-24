@@ -47,13 +47,13 @@ The **ProcDump** is a powerful and lightweight tool by Sysinternals. We are goin
 
 ### Notes
 
-ProcDump must be running with `admin` credentials
+1. ProcDump must be running with `admin` credentials. 
 
-[**At least 2** snapshots are needed to find out the cause of the high CPU](https://github.com/mitikov/KeepSitecoreSimple/wiki/Myth-busting-Memory-Dumps.#faq)
+1. [**At least 2** snapshots are needed to find out the cause of the high CPU.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Myth-busting-Memory-Dumps.#faq)
 
-System should have enough free space ( at least 3 times more than process memory usage )
+1. System should have enough free space ( at least 3 times more than process memory usage ).
 
-The **exact** process would be monitored. Do not expect snapshots once **another** process started.
+1. The **exact** process would be monitored. Do not expect snapshots once **another** process started.
 
 # Investigation part
 
@@ -97,7 +97,7 @@ It is vital to have at least 2 snapshots to measure aggregated time growth in sh
 
 The longer delay between snapshots, the higher chances not to meet same operation in both snapshots.
 
-As a result snapshots do not bring us closer to the reason.
+As a result snapshots may not bring closer to the reason.
 
 ### Do we suspect system threads ?
 
@@ -105,7 +105,7 @@ Next we gonna find *system* threads ( f.e. GC, Finalizer... ) via `!threads -spe
 
 [![threads_special](https://cloud.githubusercontent.com/assets/14172414/17920936/e4799074-6a09-11e6-80fc-0d71832a8f10.jpg)](https://cloud.githubusercontent.com/assets/14172414/17920936/e4799074-6a09-11e6-80fc-0d71832a8f10.jpg)
 
-Non of our time-consuming threads are system. It means user code provokes CPU usage.
+Non of suspected time-consuming threads is system. It means user code provokes CPU usage.
 
 ### NOTES
 
