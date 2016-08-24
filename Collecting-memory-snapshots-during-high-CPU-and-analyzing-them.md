@@ -158,4 +158,6 @@ Case solved.
 
 The demo show is the simplest high CPU case, things will get complicated fast in real life.
 
+I strongly encourage you to follow the same steps locally using the processor & configuration [under the link](https://github.com/mitikov/KeepSitecoreSimple/files/434378/SitecoreUtils.zip).
+
 Good luck :)
