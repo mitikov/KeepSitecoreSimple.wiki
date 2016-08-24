@@ -145,14 +145,14 @@ Case solved.
 
 ## Summary
 
-1. [`ProcDump` tool was configured to capture snapshots just in time.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them/configuring-procdump)
+1. [`ProcDump` tool was configured to capture snapshots just in time.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them#configuring-procdump)
 1. [Resulting snapshots were loaded into WinDbg](https://github.com/mitikov/KeepSitecoreSimple/wiki/Opening-Memory-Snapshots-generated-on-other-machines-locally
-) and [ordered by time](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them/getting-time-related-information). [The high CPU was confirmed.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them/confirming-high-cpu)
-1. [CPU time accumulated per thread was compared between snapshots](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them/locating-suspects), and a few with maximum gain were added to `suspects` list.
-1. `Suspects` are [not system threads](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them/do-we-suspect-system-threads-).
-1. [Same operation by same object instance was performed](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them/examine-suspects-one-by-one) by `suspected` thread in both snapshots.
+) and [ordered by time](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them#getting-time-related-information). [The high CPU was confirmed.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them#confirming-high-cpu)
+1. [CPU time accumulated per thread was compared between snapshots](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them#locating-suspects), and a few with maximum gain were added to `suspects` list.
+1. `Suspects` are [not system threads](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them#do-we-suspect-system-threads-).
+1. [Same operation by same object instance was performed](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them#examine-suspects-one-by-one) by `suspected` thread in both snapshots.
 1. [The source code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Loading-application-code-from-Memory-Dump) of the callee object class was regenerated.
-1. The logic produced `suspected` object was located & [reason of a call was determined.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them/why-is-startupprocessor-called-)
+1. The logic produced `suspected` object was located & [reason of a call was determined.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them#why-is-startupprocessor-called-)
 
 # Life is not that easy
 
