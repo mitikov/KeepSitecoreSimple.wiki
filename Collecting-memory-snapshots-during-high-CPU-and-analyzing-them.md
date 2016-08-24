@@ -1,9 +1,12 @@
-## Agenda
+# Agenda
 
-Our application randomly consumes 100500 % CPU. 
+Our application randomly consumes 100500 % CPU:
+
+![highcpu](https://cloud.githubusercontent.com/assets/14172414/17922444/9620d4a2-6a11-11e6-92ba-6eac688d4e8c.jpg)
+
 We have a right to know why !
 
-## Game plan
+# Game plan
 
 **A)** We'll use [ProcDump](http://technet.microsoft.com/en-us/sysinternals/dd996900.aspx) and `Processor` performance counters together to get snapshots just-in-time.
 
@@ -19,11 +22,15 @@ We have a right to know why !
 
 **E)** Will compare call stacks of the most CPU time consuming threads in both snapshots
 
-### ProcDump parameters
+## Memory dump collection part
+
+### Configuring ProcDump
 
 We are going to launch it with following args:
 
 `procdump64.exe -c 80 -s 2 -ma w3wp.exe -w -n 3`
+
+![proc_dump](https://cloud.githubusercontent.com/assets/14172414/17922531/20f3f2e4-6a12-11e6-8c13-a1c332043283.jpg)
 
 `-c 80` specifies the CPU load percent (`80%` in the case) to trigger the rule
 
@@ -37,16 +44,22 @@ We are going to launch it with following args:
 
 `-n 3` create a number (`3` in the case) snapshots before exiting. 
 
+
+### Notes
+
+ProcDump must be running with `admin` credentials
+
 [**At least 2** snapshots are needed to find out the cause of the high CPU](https://github.com/mitikov/KeepSitecoreSimple/wiki/Myth-busting-Memory-Dumps.#faq)
 
+System should have enough free space ( at least 3 times more than process memory usage )
 
-## Investigation via WinDbg
+The **exact** process would be monitored. Do not expect snapshots once **another** process started.
+
+# Investigation part
 
 Please refer to [Opening Memory Snapshots generated on other machines locally](https://github.com/mitikov/KeepSitecoreSimple/wiki/Opening-Memory-Snapshots-generated-on-other-machines-locally) article in order to load snapshots into WinDbg.
 
 Open a few instances of WinDbg (half of the screen per instance) with different memory snapshots. 
-
-I used to put earlier memory snapshot to the left half of the screen.
 
 ### Getting time-related information
 
@@ -55,6 +68,8 @@ You can get snapshot generation time via `.time` command:
 [![time](https://cloud.githubusercontent.com/assets/14172414/17920524/a4b2f7ca-6a07-11e6-97ef-df916f1e7549.jpg)](https://cloud.githubusercontent.com/assets/14172414/17920524/a4b2f7ca-6a07-11e6-97ef-df916f1e7549.jpg)
 
 We have 2 snapshots produced in 10 seconds for the demo.
+
+### Confirming high CPU
 
 Next we gonna check the CPU usage when snapshot was created via `!ThreadPool` command:
 
@@ -74,9 +89,19 @@ There are 4 threads that took almost 5 sec of CPU time in 10 seconds.
 
 Simple math shows 4 threads *5 seconds = 20 seconds [ not 10 :) ]. I have multi-core processor, so it is okey.
 
-### Are suspects system threads ?
+### NOTES
 
-Next we gonna do is to find *system* threads ( f.e. GC, Finalizer... ) via `!threads -special` command:
+The value is **aggregated time** taken by thread from the moment of creation. The longer application works, the higher numbers you'll get.
+
+It is vital to have at least 2 snapshots to measure aggregated time growth in short interval.
+
+The longer delay between snapshots, the higher chances not to meet same operation in both snapshots.
+
+As a result snapshots do not bring us closer to the reason.
+
+### Do we suspect system threads ?
+
+Next we gonna find *system* threads ( f.e. GC, Finalizer... ) via `!threads -special` command:
 
 [![threads_special](https://cloud.githubusercontent.com/assets/14172414/17920936/e4799074-6a09-11e6-80fc-0d71832a8f10.jpg)](https://cloud.githubusercontent.com/assets/14172414/17920936/e4799074-6a09-11e6-80fc-0d71832a8f10.jpg)
 
