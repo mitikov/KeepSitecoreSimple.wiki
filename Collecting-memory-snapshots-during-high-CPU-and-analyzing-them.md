@@ -1,0 +1,131 @@
+## Agenda
+
+Our application randomly consumes 100500 % CPU. 
+We have a right to know why !
+
+## Game plan
+
+**A)** We'll use [ProcDump](http://technet.microsoft.com/en-us/sysinternals/dd996900.aspx) and `Processor` performance counters together to get snapshots just-in-time.
+
+  1. ProcDump can be safely used in Production environment since it does not need installer. 
+
+  1. It must be executed with **admin** permissions, though.
+
+**B)** Expect to get 2-3 sequential snapshots within short interval.
+
+**C)** Gonna check how much CPU time did each thread spend, and find one what threads have high increment between snapshots.
+
+**D)** Will see if threads are system ( like GC ), or user threads ( like [ThreadPool worker threads](https://msdn.microsoft.com/en-us/library/0ka9477y(v=vs.110).aspx) )
+
+**E)** Will compare call stacks of the most CPU time consuming threads in both snapshots
+
+### ProcDump parameters
+
+We are going to launch it with following args:
+
+`procdump64.exe -c 80 -s 2 -ma w3wp.exe -w -n 3`
+
+`-c 80` specifies the CPU load percent (`80%` in the case) to trigger the rule
+
+`-s 2` number of seconds (`2` in the case) CPU load stays above limit
+
+`-ma` produce full memory snapshot/userdump
+
+`w3wp.exe` **name** or **ID** of the process to inspect
+
+`-w` can wait if application has not started yet
+
+`-n 3` create a number (`3` in the case) snapshots before exiting. 
+
+[**At least 2** snapshots are needed to find out the cause of the high CPU](https://github.com/mitikov/KeepSitecoreSimple/wiki/Myth-busting-Memory-Dumps.#faq)
+
+
+## Investigation via WinDbg
+
+Please refer to [Opening Memory Snapshots generated on other machines locally](https://github.com/mitikov/KeepSitecoreSimple/wiki/Opening-Memory-Snapshots-generated-on-other-machines-locally) article in order to load snapshots into WinDbg.
+
+Open a few instances of WinDbg (half of the screen per instance) with different memory snapshots. 
+
+I used to put earlier memory snapshot to the left half of the screen.
+
+### Getting time-related information
+
+You can get snapshot generation time via `.time` command:
+
+[![time](https://cloud.githubusercontent.com/assets/14172414/17920524/a4b2f7ca-6a07-11e6-97ef-df916f1e7549.jpg)](https://cloud.githubusercontent.com/assets/14172414/17920524/a4b2f7ca-6a07-11e6-97ef-df916f1e7549.jpg)
+
+We have 2 snapshots produced in 10 seconds for the demo.
+
+Next we gonna check the CPU usage when snapshot was created via `!ThreadPool` command:
+
+[![threadpool](https://cloud.githubusercontent.com/assets/14172414/17920640/4fbc93c4-6a08-11e6-99b9-5e4894682aa1.jpg)]
+(https://cloud.githubusercontent.com/assets/14172414/17920640/4fbc93c4-6a08-11e6-99b9-5e4894682aa1.jpg)
+
+The CPU usage in both snapshots is more than `80` percent per ProcDump setting.
+
+### Locating suspects
+
+Wanna see what threads took CPU time ? Easy with `!runaway` command:
+
+[![runaway](https://cloud.githubusercontent.com/assets/14172414/17920765/f1429dd8-6a08-11e6-9d85-66dcbeca03d8.jpg)]
+(https://cloud.githubusercontent.com/assets/14172414/17920765/f1429dd8-6a08-11e6-9d85-66dcbeca03d8.jpg)
+
+There are 4 threads that took almost 5 sec of CPU time in 10 seconds.
+
+Simple math shows 4 threads *5 seconds = 20 seconds [ not 10 :) ]. I have multi-core processor, so it is okey.
+
+### Are suspects system threads ?
+
+Next we gonna do is to find *system* threads ( f.e. GC, Finalizer... ) via `!threads -special` command:
+
+[![threads_special](https://cloud.githubusercontent.com/assets/14172414/17920936/e4799074-6a09-11e6-80fc-0d71832a8f10.jpg)](https://cloud.githubusercontent.com/assets/14172414/17920936/e4799074-6a09-11e6-80fc-0d71832a8f10.jpg)
+
+Non of our time-consuming threads are system. It means user code provokes CPU usage.
+
+### NOTES
+
+In applications that produce high memory pressure ( a lot of allocations & tons of short lived objects ), GC threads would take noticeable CPU time.
+
+The more objects stay in RAM, the more difficulty it gets for GC to cleanup.
+
+Thereby high CPU is expected in applications with aggressive RAM usage once in a while. 
+
+### Examine suspects one by one
+
+We need go to check call stacks for threads one by one ( via `!clrstack` or `!mk` (sosex) ), and check if same operation is being executed:
+[![comparing_callstacks](https://cloud.githubusercontent.com/assets/14172414/17921428/4f8adb8c-6a0c-11e6-8dd8-331f9aa9034e.jpg)](https://cloud.githubusercontent.com/assets/14172414/17921428/4f8adb8c-6a0c-11e6-8dd8-331f9aa9034e.jpg)
+
+Yes! Same operation and same object :) Although this is a thread without information who launched it, we can find who else  points to the same object via `!gcroot` command:
+
+[![gcroot](https://cloud.githubusercontent.com/assets/14172414/17921900/cbaae462-6a0e-11e6-910e-9b667bdec825.jpg)](https://cloud.githubusercontent.com/assets/14172414/17921900/cbaae462-6a0e-11e6-910e-9b667bdec825.jpg)
+
+It seems like `StartupProcessor` constructs an instance of `CpuLoadProducer` in the `GiveHighCPU` method.
+The [regenerated code from snapshot](https://github.com/mitikov/KeepSitecoreSimple/wiki/Loading-application-code-from-Memory-Dump) confirms our findings:
+
+>   private void GiveHighCPU()
+
+
+>     using (new CpuLoadProducer(85))
+
+>        Thread.Sleep(TimeSpan.FromMinutes(5));
+
+### Why is StartupProcessor called ?
+
+Switching to `3248` thread (aka #3 from `!runaway` ) shows us the exact reason:
+
+[![mk_for_callee](https://cloud.githubusercontent.com/assets/14172414/17922082/c061f6da-6a0f-11e6-9447-4c9aeafa9880.jpg)](https://cloud.githubusercontent.com/assets/14172414/17922082/c061f6da-6a0f-11e6-9447-4c9aeafa9880.jpg)
+
+
+The `StartupProcessor` is located inside `initialize` pipeline that is executed when Application starts.
+
+Case solved.
+
+## Summary
+
+1. `ProcDump` tool was configured to capture snapshots just in time.
+1. Resulting snapshots were loaded into WinDbg and ordered by time. The high CPU was confirmed.
+1. CPU time accumulated thread was compared between snapshots, and a few with maximum gain were added to `suspects` list
+1. `Suspects` are not system threads
+1. Same operation by same object instance was performed by `suspected` thread in both snapshots
+1. The source code of the object was regenerated
+1. The logic produced `suspected` object was located & reason of a call was determined
