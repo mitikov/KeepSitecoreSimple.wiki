@@ -1,3 +1,37 @@
 Welcome to the KeepSitecoreSimple wiki!
 
-TODO: add some content here.
+##Memory Dumps stuff
+
+* [Myth busting Memory Dumps.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Myth-busting-Memory-Dumps.)
+
+* [Opening Memory Snapshots generated on other machines locally](https://github.com/mitikov/KeepSitecoreSimple/wiki/Opening-Memory-Snapshots-generated-on-other-machines-locally)
+
+* [What is going on in Memory snapshot](https://github.com/mitikov/KeepSitecoreSimple/wiki/What-is-going-on-in-Memory-snapshot)
+
+* [Collecting Memory snapshot during application crash and analyzing them](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-Memory-snapshot-during-application-crash-and-analyzing-them)
+
+* [Collecting memory snapshots during high CPU and analyzing them](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them)
+
+* [Loading application code from Memory Dump](https://github.com/mitikov/KeepSitecoreSimple/wiki/Loading-application-code-from-Memory-Dump)
+
+
+## General troubleshooting 
+
+* [Debugging framework internals without source code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Debugging-framework-internals-without-source-code)
+
+* [Profiling slow CMS operations](https://github.com/mitikov/KeepSitecoreSimple/wiki/Profiling-slow-CMS-operations)
+
+* [Why does site recycle or crash from IIS logs](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-does-site-recycle-or-crash-from-IIS-logs)
+
+
+##How do Sitecore parts work?
+
+###Event Queues
+
+* [Event-Queues.-Why-%3F-How-%3F-When-%3F](https://github.com/mitikov/KeepSitecoreSimple/wiki/Event-Queues.-Why-%3F-How-%3F-When-%3F)
+
+* [Cleaning up Event Queues](https://github.com/mitikov/KeepSitecoreSimple/wiki/Cleaning-up-Event-Queues)
+
+###Indexing stuff
+* [Sitecore OnPublishEnd Index update strategy](https://github.com/mitikov/KeepSitecoreSimple/wiki/Sitecore-OnPublishEnd-Index-update-strategy)
+
