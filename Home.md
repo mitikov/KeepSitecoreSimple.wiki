@@ -28,7 +28,7 @@ Welcome to the KeepSitecoreSimple wiki!
 
 ###Event Queues
 
-* [Event-Queues.-Why-%3F-How-%3F-When-%3F](https://github.com/mitikov/KeepSitecoreSimple/wiki/Event-Queues.-Why-%3F-How-%3F-When-%3F)
+* [Event-Queues. Why. When. How.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Event-Queues.-Why-%3F-How-%3F-When-%3F)
 
 * [Cleaning up Event Queues](https://github.com/mitikov/KeepSitecoreSimple/wiki/Cleaning-up-Event-Queues)
 
