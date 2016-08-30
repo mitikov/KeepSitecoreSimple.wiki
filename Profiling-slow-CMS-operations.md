@@ -47,31 +47,35 @@ In order **not** to sink in large volume of information, a simple set of steps m
 
 ### Action plan
 
-* Configure Profiler Tracing session
+Configure dotTrace profiler should be configured as per image (Tracing session and all the other stuff):
 
 ![DotTrace_tracing](https://cloud.githubusercontent.com/assets/14172414/15286299/cbeaed42-1b8e-11e6-883b-402e0b26316e.jpg)
 
-  **NOTES**
+***
 
-     * "_Start immediately_" MUST be UNCHECKED. Otherwise you`ll get tons of useless data that overlaps needed.
+###NOTES
 
-     * "_Tracing_" mode should be picked for correct metrics, rather than random samples.
+  * `Start immediately` MUST be UNCHECKED. Otherwise you`ll get tons of useless data that overlaps needed.
 
+  * `Tracing` mode should be picked for correct metrics, rather than random samples.
 
-* Prepare slow operation ( f.e. Login to Sitecore Content Editor as per our scenario )
+## Steps to take
 
+1. Prepare slow operation ( Opening Workbox in our demo )
 
-* Start profiling session
+1. Start profiling session
 
-* Launch slow operation 
+1. Launch slow operation 
 
-* Wait till operation is completed
+1. Wait till operation is completed
 
-* Stop capturing profile
+1. Stop capturing profile
 
-* Reproduce aforementioned steps 2-3 times
+1. Reproduce aforementioned steps 2-3 times
 
 ### Video for more details
+
+Should any question arise, please watch the demo:
 
 [![youtube_Sitecore_dotTrace](https://img.youtube.com/vi/o9vHM89dtf0/0.jpg)](https://www.youtube.com/watch?v=o9vHM89dtf0)
 
