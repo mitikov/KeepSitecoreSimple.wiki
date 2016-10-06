@@ -55,6 +55,8 @@ The **ProcDump** is a powerful and lightweight tool by Sysinternals. We are goin
 
 1. The **exact** process would be monitored. Do not expect snapshots once **another** process started.
 
+1. Since process must be fully suspended to create a memory snapshot, it will not reply to [IIS Ping command](https://technet.microsoft.com/en-us/library/cc725836(v=ws.10).aspx) and could be terminated before full snapshot produced.
+
 # Investigation part
 
 Please refer to [Opening Memory Snapshots generated on other machines locally](https://github.com/mitikov/KeepSitecoreSimple/wiki/Opening-Memory-Snapshots-generated-on-other-machines-locally) article in order to load snapshots into WinDbg.
