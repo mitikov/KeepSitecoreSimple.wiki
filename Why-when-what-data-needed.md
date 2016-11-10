@@ -38,6 +38,8 @@ Thereby you can compare `fresh` merged configuration with an `old` one, or one f
 
 Thanks to Sitecore prints all exceptions to log [SCLA](https://marketplace.sitecore.net/en/Modules/S/Sitecore_Log_Analyzer.aspx) with time filter should be used find clues.
 
+![image](https://cloud.githubusercontent.com/assets/14172414/20163982/cc68ac1c-a73b-11e6-9701-5c971422b4b9.png)
+
 ***
 
 **Sitecore counters** - **Not really**
@@ -48,13 +50,15 @@ In vast majority of setups Sitecore does not have either permissions, or counter
 
 **Sitecore version information** - **Always**
 
-Fastest way to see if any hotfix is installed
+Fastest way to see if any hotfix is installed.
 
 ***
 
 **IIS Pool info** - **Always**
 
-Corrupted indexes, file-based caches in case `Maximum Worker Processes` is not 1; Random CMS restarts if recycling section is mis-configured
+Corrupted indexes, file-based caches in case `Maximum Worker Processes` is not 1; Random CMS restarts if recycling section is mis-configured:
+
+![iis_settings](https://cloud.githubusercontent.com/assets/14172414/20163741/cf1538c4-a739-11e6-840d-b9a0a904a107.jpg)
 
 ***
 
@@ -79,6 +83,10 @@ F.e. Having class not based on `Sitecore.Web.Application` would result in no Ana
 **Machine hardware info** - **Always**
 
 You want to ensure Sitecore is not launched on [Pentium II](http://www.computerhope.com/jargon/p/p2.htm) :)
+
+
+![image](https://cloud.githubusercontent.com/assets/14172414/20163902/347f577a-a73b-11e6-9980-730887ce9b98.png)
+
 
 ***
 **Windows Event logs** - **Always**
