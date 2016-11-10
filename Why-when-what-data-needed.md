@@ -124,6 +124,8 @@ Needed only in case you have performed an upgrade recently.
 
 ***
 
-**List of all files & hash codes ** - **Always**
+**List of all files & hash codes** - **Always**
 
-Compare with a data collected from same `blank` solution to locate any file differences (f.e. JS, or CSS)
+Compare with a data collected from `clean` Sitecore solution to locate any file differences (f.e. JS, or CSS)
+
+Any browser markup, or javascript error might be provoked by an obsolete file presence.
