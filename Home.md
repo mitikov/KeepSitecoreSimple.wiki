@@ -17,9 +17,9 @@ Welcome to the KeepSitecoreSimple wiki!
 
 ## General troubleshooting 
 
-* [Why when what data needed](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-when-what-data-needed) - when a specific piece of information is useful.
+* [Why when what data needed](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-when-what-data-needed) - when a specific piece of information is needed, and how should it be used.
 
-* [When Fiddler](https://github.com/mitikov/KeepSitecoreSimple/wiki/When-Fiddler) - when a snapshot of browser-server activity is useful.
+* [When Fiddler](https://github.com/mitikov/KeepSitecoreSimple/wiki/When-Fiddler) - when a snapshot of browser-server activity is valuable, and how to investigate it.
 
 * [Why does site recycle or crash from IIS logs](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-does-site-recycle-or-crash-from-IIS-logs) - analyzing IIS log entries written into Windows Event Logs to find reasons of site recycle.
 
