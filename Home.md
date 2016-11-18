@@ -17,12 +17,15 @@ Welcome to the KeepSitecoreSimple wiki!
 
 ## General troubleshooting 
 
-* [Debugging framework internals without source code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Debugging-framework-internals-without-source-code)
+* [Why when what data needed](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-when-what-data-needed)
 
-* [Profiling slow CMS operations](https://github.com/mitikov/KeepSitecoreSimple/wiki/Profiling-slow-CMS-operations)
+* [When Fiddler](https://github.com/mitikov/KeepSitecoreSimple/wiki/When-Fiddler)
 
 * [Why does site recycle or crash from IIS logs](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-does-site-recycle-or-crash-from-IIS-logs)
 
+* [Debugging framework internals without source code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Debugging-framework-internals-without-source-code)
+
+* [Profiling slow CMS operations](https://github.com/mitikov/KeepSitecoreSimple/wiki/Profiling-slow-CMS-operations)
 
 ##How do Sitecore parts work?
 
