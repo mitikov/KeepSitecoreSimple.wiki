@@ -17,11 +17,11 @@ Welcome to the KeepSitecoreSimple wiki!
 
 ## General troubleshooting 
 
-* [Why when what data needed](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-when-what-data-needed)
+* [Why when what data needed](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-when-what-data-needed) - when a specific piece of information is useful.
 
-* [When Fiddler](https://github.com/mitikov/KeepSitecoreSimple/wiki/When-Fiddler)
+* [When Fiddler](https://github.com/mitikov/KeepSitecoreSimple/wiki/When-Fiddler) - when a snapshot of browser-server activity is useful.
 
-* [Why does site recycle or crash from IIS logs](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-does-site-recycle-or-crash-from-IIS-logs)
+* [Why does site recycle or crash from IIS logs](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-does-site-recycle-or-crash-from-IIS-logs) - analyzing IIS log entries written into Windows Event Logs to find reasons of site recycle.
 
 * [Debugging framework internals without source code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Debugging-framework-internals-without-source-code)
 
@@ -37,4 +37,3 @@ Welcome to the KeepSitecoreSimple wiki!
 
 ###Indexing stuff
 * [Sitecore OnPublishEnd Index update strategy](https://github.com/mitikov/KeepSitecoreSimple/wiki/Sitecore-OnPublishEnd-Index-update-strategy)
-
