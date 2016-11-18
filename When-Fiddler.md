@@ -5,10 +5,13 @@ The page you see now consists of logical components:
 * Logic how to display it ([HTML](http://www.w3schools.com/html/) & [CSS](http://www.w3schools.com/css/))
 * Logic how to react on your activity ([JavaScript](http://www.w3schools.com/js/default.asp))
 
-![blog_pict](https://cloud.githubusercontent.com/assets/14172414/20417952/4228b44e-ad84-11e6-8e1c-a8e6f4e4bfbe.jpg)
+[![blog_pict](https://cloud.githubusercontent.com/assets/14172414/20417952/4228b44e-ad84-11e6-8e1c-a8e6f4e4bfbe.jpg)](https://cloud.githubusercontent.com/assets/14172414/20417952/4228b44e-ad84-11e6-8e1c-a8e6f4e4bfbe.jpg)
 
-## Is it time to blame client side logic
+Whenever the web page behaves in browser not as you wish, it is time to blame client-side logic!
 
+## Is it time to blame client-side logic
+
+It is time to blame client-side logic when:
 * Reaction on your site activity is wrong or missing:
    * Button click results in errors reported in browser console, or does nothing at all
    * A request with wrong data is sent to server side
