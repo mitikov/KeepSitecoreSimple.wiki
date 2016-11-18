@@ -79,12 +79,12 @@ Next step is to open sessions in same instance of Fiddler application to find ou
 We are going to use `Inspectors` tab with different views to see why different outcomes for same UI actions are produced:
 
 * Select 2 similar requests (hold CTRL) produced by different sessions, and compare them (CTRL+W)
-* Analyse cookies, data requested and received to locate the difference:
+* Analyse cookies, data requested and received to locate the difference via `Inspectors`
 * Save the different static files output (clickable image):
 
 [![image](https://cloud.githubusercontent.com/assets/14172414/20420838/260cce8c-ad9b-11e6-9ff4-045dbd017113.png)](https://cloud.githubusercontent.com/assets/14172414/20420838/260cce8c-ad9b-11e6-9ff4-045dbd017113.png)
 
-In case same/alike request parameters result in different responses, it much looks like a server issue =\
+In case alike request parameters result in different responses, it much looks like a server issue =\
 
 Whereas different request parameters (`WebForms` Inspector tab) would provoke different server output.
 
