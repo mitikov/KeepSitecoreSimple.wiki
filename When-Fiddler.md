@@ -1,6 +1,6 @@
 ## Intro
 
-The page you see now consists from a few logical components:
+The page you see now consists of logical components:
 * Text data itself
 * Logic how to display it ([HTML](http://www.w3schools.com/html/) & [CSS](http://www.w3schools.com/css/))
 * Logic how to react on your activity ([JavaScript](http://www.w3schools.com/js/default.asp))
