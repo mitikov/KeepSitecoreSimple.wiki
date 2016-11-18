@@ -37,3 +37,7 @@ Welcome to the KeepSitecoreSimple wiki!
 
 ###Indexing stuff
 * [Sitecore OnPublishEnd Index update strategy](https://github.com/mitikov/KeepSitecoreSimple/wiki/Sitecore-OnPublishEnd-Index-update-strategy)
+
+###Analytics
+
+* [How does Analytics collection work and why it might not](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-does-Analytics-collection-work-and-why-it-might-not)
