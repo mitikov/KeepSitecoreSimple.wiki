@@ -48,7 +48,7 @@ Our game plan is straightforward - do same actions and record resulting browser-
 
 Browsers cache static files, so we must use `incognito` mode to request static file from server rather than using `cached` copy:
 
-![image](https://cloud.githubusercontent.com/assets/14172414/20419968/fb70e948-ad94-11e6-9a36-6179cf0478ca.png)
+[![image](https://cloud.githubusercontent.com/assets/14172414/20419968/fb70e948-ad94-11e6-9a36-6179cf0478ca.png)](https://cloud.githubusercontent.com/assets/14172414/20419968/fb70e948-ad94-11e6-9a36-6179cf0478ca.png)
 
 ### Gotcha 2: Exactly same steps
 
