@@ -26,7 +26,7 @@ You do exactly same steps, but everything works like a charm.
 
 You are definitely missing something, and the trick is to figure out what is missed.
 
-![image](https://cloud.githubusercontent.com/assets/14172414/20419462/8adb325e-ad91-11e6-85e4-c26d1c7946a7.png)
+[![image](https://cloud.githubusercontent.com/assets/14172414/20419462/8adb325e-ad91-11e6-85e4-c26d1c7946a7.png)](https://cloud.githubusercontent.com/assets/14172414/20419462/8adb325e-ad91-11e6-85e4-c26d1c7946a7.png)
 
 Since the reaction is produced by code, it most likely means that either code base, or styles, or steps taken are different.
 
