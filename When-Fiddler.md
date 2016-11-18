@@ -26,7 +26,7 @@ You do exactly same steps, but everything works like a charm.
 
 You are definitely missing something, and the trick is to figure out what is missed.
 
-[![image](https://cloud.githubusercontent.com/assets/14172414/20419462/8adb325e-ad91-11e6-85e4-c26d1c7946a7.png)](https://cloud.githubusercontent.com/assets/14172414/20419462/8adb325e-ad91-11e6-85e4-c26d1c7946a7.png)
+![image](https://cloud.githubusercontent.com/assets/14172414/20419462/8adb325e-ad91-11e6-85e4-c26d1c7946a7.png)
 
 Since the reaction is produced by code, it most likely means that either code base, or styles, or steps taken are different.
 
@@ -40,7 +40,7 @@ Thereby something is different in our case.
 
 It can be configured to record [specified hosts](http://docs.telerik.com/fiddler/KnowledgeBase/Filters) only, and capture [HTTPS traffic](http://docs.telerik.com/fiddler/Configure-Fiddler/Tasks/DecryptHTTPS) (disabled by default):
 
-![image](https://cloud.githubusercontent.com/assets/14172414/20419682/2f43a852-ad93-11e6-9f9a-4ef4986ff379.png)
+[![image](https://cloud.githubusercontent.com/assets/14172414/20419682/2f43a852-ad93-11e6-9f9a-4ef4986ff379.png)](https://cloud.githubusercontent.com/assets/14172414/20419682/2f43a852-ad93-11e6-9f9a-4ef4986ff379.png)
 
 Our game plan is straightforward - do same actions and record resulting browser-server activities in both environments to   compare them later on.
 
