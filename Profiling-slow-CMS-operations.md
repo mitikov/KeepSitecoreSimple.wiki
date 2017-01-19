@@ -37,13 +37,13 @@ In order **not** to sink in large volume of information, a simple set of steps m
 
   They would tell you that everything is slow. But you must be strong **not to panic earlier than needed.** Your goal is to break "everything" word into a set of scenarios (f.e. exact page URL opening, or saving data is slow).
 
-  A good scenario is "_My life is to short to wait for a Workbox to open_", and we`ll have a related demo later.
+  A good scenario is "_My life is too short to wait for a Workbox to open_", and we`ll have a related demo later.
 
 3. **Same scenario should be profiled a few times**
 
   Each modern application has caching layers, security providers, database layer. Thus overall performance varies on different factors. We should take a few profiles to get averaged values. 
 
-## Demo: My life is to short to wait for a Workbox to open
+## Demo: My life is too short to wait for a Workbox to open
 
 ### Action plan
 
