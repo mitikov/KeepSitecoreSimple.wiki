@@ -2,7 +2,7 @@ Welcome to the KeepSitecoreSimple wiki!
 
 ## Memory Dumps stuff
 
-* [Myth busting Memory Dumps.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Myth-busting-Memory-Dumps.)
+* [Myth busting Memory Dumps](https://github.com/mitikov/KeepSitecoreSimple/wiki/Myth-busting-Memory-Dumps)
 
 * [Opening Memory Snapshots generated on other machines locally](https://github.com/mitikov/KeepSitecoreSimple/wiki/Opening-Memory-Snapshots-generated-on-other-machines-locally)
 
