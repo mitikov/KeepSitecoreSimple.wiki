@@ -27,17 +27,17 @@ Welcome to the KeepSitecoreSimple wiki!
 
 * [Profiling slow CMS operations](https://github.com/mitikov/KeepSitecoreSimple/wiki/Profiling-slow-CMS-operations)
 
-##How do Sitecore parts work?
+## How do Sitecore parts work?
 
-###Event Queues
+### Event Queues
 
 * [Event-Queues. Why. When. How.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Event-Queues.-Why-%3F-How-%3F-When-%3F)
 
 * [Cleaning up Event Queues](https://github.com/mitikov/KeepSitecoreSimple/wiki/Cleaning-up-Event-Queues)
 
-###Indexing stuff
+### Indexing stuff
 * [Sitecore OnPublishEnd Index update strategy](https://github.com/mitikov/KeepSitecoreSimple/wiki/Sitecore-OnPublishEnd-Index-update-strategy)
 
-###Analytics
+### Analytics
 
 * [How does Analytics collection work and why it might not](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-does-Analytics-collection-work-and-why-it-might-not)
