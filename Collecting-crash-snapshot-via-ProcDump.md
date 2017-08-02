@@ -17,9 +17,9 @@ Hard restarts (process didn't receive a restart notice from hosting environment)
 
 [ProcDump](https://docs.microsoft.com/ru-ru/sysinternals/downloads/procdump) is a tool to collect full memory snapshot once [unhandled exception](https://docs.microsoft.com/en-us/dotnet/standard/threading/exceptions-in-managed-threads) occurs in the application process. 
 
-It needs:
+### All it needs is:
 
-* To be launched administrator privileges
+* To be launched with administrator privileges
 * To know which process to monitor:
 
 ![correct_appid](https://user-images.githubusercontent.com/14172414/28856338-f0aabb7e-7774-11e7-8ff3-78a84b8dc47d.png)
@@ -27,6 +27,12 @@ It needs:
 * To know conditions [when to collect snapshots](https://docs.microsoft.com/ru-ru/sysinternals/downloads/procdump)
 
 ![arrange_procdump](https://user-images.githubusercontent.com/14172414/28856690-49aff552-7777-11e7-913e-070aba85a44b.png)
+
+`-e` param specifies an unhandled exception triggers capturing
+
+`-ma` param specifies full memory dump is requested instead of _mini_
+
+`9460` is the process ID to monitor. We can also specify process name.
 
 Once all set up, the monitoring is active:
 
@@ -40,6 +46,14 @@ The snapshot would be collected to the same folder from which ProcDump had been 
 
 ## Open the snapshot and locate the code that had thrown an exception
 
-`!DumpStack` command will print the code that has thrown the exception:
+WinDBG notifies you about an exception inside:
+
+`This dump file has an exception of interest stored in it.`
+
+`The stored exception information can be accessed via .ecxr.`
+
+You'll need to load [.NET Framework files from target machine](https://github.com/mitikov/KeepSitecoreSimple/wiki/Opening-Memory-Snapshots-generated-on-other-machines-locally) to execute `!DumpStack` command. 
+
+It will print the code that has thrown the exception:
 
 ![analyze_crash](https://user-images.githubusercontent.com/14172414/28856482-fa59bde0-7775-11e7-84e5-58d28e0b5b32.png)
