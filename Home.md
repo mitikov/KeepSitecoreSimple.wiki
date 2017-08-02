@@ -1,6 +1,6 @@
 Welcome to the KeepSitecoreSimple wiki!
 
-##Memory Dumps stuff
+## Memory Dumps stuff
 
 * [Myth busting Memory Dumps.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Myth-busting-Memory-Dumps.)
 
