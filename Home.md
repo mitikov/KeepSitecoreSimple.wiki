@@ -2,17 +2,23 @@ Welcome to the KeepSitecoreSimple wiki!
 
 ## Memory Dumps stuff
 
+### General
+
 * [Myth busting Memory Dumps](https://github.com/mitikov/KeepSitecoreSimple/wiki/Myth-busting-Memory-Dumps)
 
 * [Opening Memory Snapshots generated on other machines locally](https://github.com/mitikov/KeepSitecoreSimple/wiki/Opening-Memory-Snapshots-generated-on-other-machines-locally)
 
+* [Loading application code from Memory Dump](https://github.com/mitikov/KeepSitecoreSimple/wiki/Loading-application-code-from-Memory-Dump)
+
 * [What is going on in Memory snapshot](https://github.com/mitikov/KeepSitecoreSimple/wiki/What-is-going-on-in-Memory-snapshot)
 
-* [Collecting Memory snapshot during application crash and analyzing them](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-Memory-snapshot-during-application-crash-and-analyzing-them)
+### Collecting snapshots
+
+* [Collecting crash snapshot via DebugDiag and analyzing it](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-Memory-snapshot-during-application-crash-and-analyzing-them)
+
+* [Collecting crash snapshot via ProcDump](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-crash-snapshot-via-ProcDump)
 
 * [Collecting memory snapshots during high CPU and analyzing them](https://github.com/mitikov/KeepSitecoreSimple/wiki/Collecting-memory-snapshots-during-high-CPU-and-analyzing-them)
-
-* [Loading application code from Memory Dump](https://github.com/mitikov/KeepSitecoreSimple/wiki/Loading-application-code-from-Memory-Dump)
 
 
 ## General troubleshooting 
