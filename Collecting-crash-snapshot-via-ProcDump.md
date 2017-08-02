@@ -26,7 +26,7 @@ It needs:
 
 * To know conditions [when to collect snapshots](https://docs.microsoft.com/ru-ru/sysinternals/downloads/procdump)
 
-![capture_on_unhandled](https://user-images.githubusercontent.com/14172414/28856296-b5070154-7774-11e7-98d6-3851ff5a895a.png)
+![arrange_procdump](https://user-images.githubusercontent.com/14172414/28856690-49aff552-7777-11e7-913e-070aba85a44b.png)
 
 Once all set up, the monitoring is active:
 
