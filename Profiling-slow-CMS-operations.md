@@ -53,7 +53,7 @@ Configure dotTrace profiler should be configured as per image (Tracing session a
 
 ***
 
-###NOTES
+### NOTES
 
   * `Start immediately` MUST be UNCHECKED. Otherwise you`ll get tons of useless data that overlaps needed.
 
