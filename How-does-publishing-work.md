@@ -2,8 +2,8 @@
 
 Publishing is the process of moving publishable content from the work-in-progress database to the publishing target.
 
-### When content is publishable?
-Item is publishable when **all** following points are true:
+### When is content publishable?
+Item is publishable when **both** points are true:
 
 A) Is either in final workflow state or does not have any workflow assigned:
 
@@ -13,35 +13,11 @@ B) Does not have any publishing restrictions that prevent an item from being pub
 
 ![publishing_restrictions](https://user-images.githubusercontent.com/14172414/29055074-d841b3c8-7c2c-11e7-8a30-fb115bdf43b3.png)
 
-### How does publishing work?
+## How does it find changes?
 
-Each publishing operation requires a set of steps:
+Publishing mode is a name for a logic that must find item changes in the whole database. 
 
-* Ensure vital system items present in publishing target (f.e. languages, templates)
-* Figure out the scope of changes
-* Ensure caches are up-to-date
-* Process each publishing candidate
-
-A set of steps for each publishing candidate:
-
-* Raise publishing-related events
-* Check security
-* Transform virtual items (clones) to real ones
-* Figure out the exact action (publish/skip/remove)
-* Add related item to processing
-* Update publishing statistics
- 
-A lot of logic needs to be executed - a suitable place to use pipeline design pattern:
-
-![publishing_pipelines](https://user-images.githubusercontent.com/14172414/29054431-bd2e4384-7c28-11e7-8ebe-b0d3f8e6ebd4.png)
-
-`publish` pipeline shall be used for `Publish` operation in general
-
-`publishItem` pipeline shall be used to process each publishing candidate
-
-## Publishing modes
-
-There are 3 modes for locating item changes to be published.
+There are 3 modes by default.
 
 ### Smart mode
 
@@ -75,4 +51,44 @@ This is achieved by saving last published row ID to *Properties* table:
 
 Publish everything no matter what. Most expensive mode.
 
+## How does publishing work?
 
+Each publishing operation requires a set of steps:
+
+* Ensure vital system items present in publishing target (f.e. languages, templates)
+* Figure out the scope of changes
+* Ensure caches are up-to-date
+* Process each publishing candidate
+
+A set of steps for each publishing candidate:
+
+* Raise publishing-related events
+* Check security
+* Transform virtual items (clones) to real ones
+* Figure out the exact action (publish/skip/remove)
+* Add related item to processing
+* Update publishing statistics
+ 
+A lot of logic needs to be executed - a suitable place to use pipeline design pattern:
+
+![publishing_pipelines](https://user-images.githubusercontent.com/14172414/29054431-bd2e4384-7c28-11e7-8ebe-b0d3f8e6ebd4.png)
+
+`publish` pipeline shall be used for `Publish` operation in general
+
+`publishItem` pipeline shall be used to process each publishing candidate
+
+## How many publish operations can run at once?
+
+Only **ONE** publish operation is allowed to be executed to the specific target at once to prevent concurrent modifications (spoiling data).
+
+If you see `initializing` message, 99 % there is another publishing being executed, so your one is forced to wait:
+
+![initialize](https://user-images.githubusercontent.com/14172414/29058114-38cf00c4-7c41-11e7-8608-aab6847a4db5.png)
+
+## What about multiple CM servers?
+
+Only **ONE** CM must be configured to perform publish. 
+
+All CM instances must have `Publishing.PublishingInstance` setting pointing to one Sitecore instance.
+
+As a result, publish operation would be executed by the specific instance thanks to Event Queue magic.
