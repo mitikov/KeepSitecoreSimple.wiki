@@ -35,6 +35,12 @@ Welcome to the KeepSitecoreSimple wiki!
 
 ## How do Sitecore parts work?
 
+### Publishing
+
+* [How does publishing work](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-does-publishing-work)
+
+* [Investigating why something was not published](https://github.com/mitikov/KeepSitecoreSimple/wiki/Investigating-why-something-was-not-published)
+
 ### Event Queues
 
 * [Event-Queues. Why. When. How.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Event-Queues.-Why-%3F-How-%3F-When-%3F)
