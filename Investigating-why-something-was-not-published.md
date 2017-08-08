@@ -110,7 +110,7 @@ We get one row:
 
 > C61E96C1-D6B4-400E-A444-D4FF80839217	Am i draft	__Never publish	0	shared	1	2017-08-08 07:09:08.423
 
-Item has *Never publish* check box set, will uncheck it.
+Item has *Never publish* check box set that is preventing it from being published.
 
 ### Check workflow state for an item
 
