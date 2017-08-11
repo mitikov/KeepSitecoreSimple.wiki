@@ -40,7 +40,7 @@ Every read row/event would be de-serialized, and replayed locally as remote one:
 * Whenever a publish operation is ended by publishing instance, a "**publish:end**" event is raised on publishing instance, and "**publish:end : remote**" is to be replayed on another instances
   * This event is used to clean Sitecore HTML caches on Sitecore instances  
 
-###How to subscribe on a particular event?
+### How to subscribe on a particular event?
 
 * Modify a configuration by adding a child 'handler' node with [EventHandler-like signature](https://msdn.microsoft.com/en-us//library/system.eventhandler(v=vs.110).aspx) to 'configuration/sitecore/events' section, like:
 <event name="publish:end">
