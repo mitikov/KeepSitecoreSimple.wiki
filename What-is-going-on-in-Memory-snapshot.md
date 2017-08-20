@@ -40,8 +40,7 @@ We can find candidates that are not system threads ( like **GC** ) that took ton
 
 And in tons of thread callstacks, we have found SQL-related activity:
 
-[![sqlrelatedactivity](https://cloud.githubusercontent.com/assets/14172414/16712371/161d2e26-46b8-11e6-9d9f-9291fa22314f.jpg)]
-(https://cloud.githubusercontent.com/assets/14172414/16712371/161d2e26-46b8-11e6-9d9f-9291fa22314f.jpg)
+[![sqlrelatedactivity](https://cloud.githubusercontent.com/assets/14172414/16712371/161d2e26-46b8-11e6-9d9f-9291fa22314f.jpg)](https://cloud.githubusercontent.com/assets/14172414/16712371/161d2e26-46b8-11e6-9d9f-9291fa22314f.jpg)
 
 ### Switching to target thread and examine internals 
 
