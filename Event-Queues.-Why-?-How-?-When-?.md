@@ -25,7 +25,7 @@ We need to keep track of modifications to update search indexes, thus a sort of 
 ### Why not service, but database ?
 
 1. Indexes are so easy get outdated by missing even a single notification from service ( either network issues, or Sitecore down time )  
-2. Service would require connection between Sitecore instances, and would break existing ones ([3.2 Isolating the CM and CD Environments] (https://sdn.sitecore.net/upload/sitecore7/70/scaling_guide_sc70_a4.pdf))
+2. Service would require connection between Sitecore instances, and would break existing ones ([3.2 Isolating the CM and CD Environments](https://sdn.sitecore.net/upload/sitecore7/70/scaling_guide_sc70_a4.pdf))
 
 ## How does it work?  
 
