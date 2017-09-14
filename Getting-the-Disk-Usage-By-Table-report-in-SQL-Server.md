@@ -25,7 +25,7 @@ The information about user tables is stored in a few system views:
 * [sys.indexes](https://docs.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-indexes-transact-sql) - glue to join all the needed data
 * [sys.allocation_units](https://docs.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-allocation-units-transact-sql) - information about information sizes.
 
-[The resulting query](https://github.com/mitikov/KeepSitecoreSimple/files/1301894/Disk_Usage_by_table.txt) combines views and produces following output:
+[The resulting query](https://github.com/mitikov/KeepSitecoreSimple/files/1301894/Disk_Usage_by_table.txt) combines views and produces following output (red part - useful always, green part - useful once in a lifetime):
 
 ![custom_query_output](https://user-images.githubusercontent.com/14172414/30415042-cb1e6cf6-9958-11e7-852c-3d07bfa9a23f.png)
 
@@ -48,4 +48,11 @@ Removing large batch of data should not make your database file smaller unless [
 
 The volume of information written to log depends on the [Recovery model](https://docs.microsoft.com/en-us/sql/relational-databases/backup-restore/recovery-models-sql-server) used.
 
+## Conclusion
 
+Database size is a combination of:
+1. Actual data
+1. Reserved space to improve the I/O operations
+1. The transactional log - recent data changes; volume of data varies by [Recovery model](https://docs.microsoft.com/en-us/sql/relational-databases/backup-restore/recovery-models-sql-server)
+
+Removing large volume of data will unlikely lead to shrinking of the database file.
