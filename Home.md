@@ -33,6 +33,8 @@ Welcome to the KeepSitecoreSimple wiki!
 
 * [Profiling slow CMS operations](https://github.com/mitikov/KeepSitecoreSimple/wiki/Profiling-slow-CMS-operations)
 
+* [Getting the Disk Usage By Table report in SQL Server](https://github.com/mitikov/KeepSitecoreSimple/wiki/Getting-the-Disk-Usage-By-Table-report-in-SQL-Server)
+
 ## How do Sitecore parts work?
 
 ### Publishing
