@@ -4,23 +4,23 @@ Our application randomly consumes 100500 % CPU:
 
 ![highcpu](https://cloud.githubusercontent.com/assets/14172414/17922444/9620d4a2-6a11-11e6-92ba-6eac688d4e8c.jpg)
 
-We have a right to know why !
+We have a right to know why!
 
 # Game plan
 
 **A)** We'll use [ProcDump](http://technet.microsoft.com/en-us/sysinternals/dd996900.aspx) and `Processor` performance counters together to get snapshots just-in-time.
 
-  1. ProcDump can be safely used in Production environment since it does not need installer. 
+  1. ProcDump can be safely used in the Production environment since it does not need the installer. 
 
   1. It must be executed with **admin** permissions, though.
 
-**B)** Expect to get 2-3 sequential snapshots within short interval.
+**B)** Expect to get 2-3 sequential snapshots within the short interval.
 
 **C)** Gonna check how much CPU time did each thread spend, and find one what threads have high increment between snapshots.
 
 **D)** Will see if threads are system ( like GC ), or user threads ( like [ThreadPool worker threads](https://msdn.microsoft.com/en-us/library/0ka9477y(v=vs.110).aspx) ).
 
-**E)** Will compare call stacks of the most CPU time consuming threads in both snapshots.
+**E)** Will compare call stacks of the most CPU time-consuming threads in both snapshots.
 
 ## Memory dump collection part
 
@@ -51,7 +51,7 @@ The **ProcDump** is a powerful and lightweight tool by Sysinternals. We are goin
 
 1. [**At least 2** snapshots are needed to find out the cause of the high CPU.](https://github.com/mitikov/KeepSitecoreSimple/wiki/Myth-busting-Memory-Dumps.#faq)
 
-1. System should have enough free space ( at least 3 times more than process memory usage ).
+1. The system should have enough free space ( at least 3 times more than process memory usage ).
 
 1. The **exact** process would be monitored. Do not expect snapshots once **another** process started.
 
@@ -73,47 +73,46 @@ We have 2 snapshots produced in 10 seconds for the demo.
 
 ### Confirming high CPU
 
-Next we gonna check the CPU usage when snapshot was created via `!ThreadPool` command:
+Next, we gonna check the CPU usage when the snapshot was created via `!ThreadPool` command:
 
-[![threadpool](https://cloud.githubusercontent.com/assets/14172414/17920640/4fbc93c4-6a08-11e6-99b9-5e4894682aa1.jpg)]
-(https://cloud.githubusercontent.com/assets/14172414/17920640/4fbc93c4-6a08-11e6-99b9-5e4894682aa1.jpg)
+[![threadpool](https://cloud.githubusercontent.com/assets/14172414/17920640/4fbc93c4-6a08-11e6-99b9-5e4894682aa1.jpg)](https://cloud.githubusercontent.com/assets/14172414/17920640/4fbc93c4-6a08-11e6-99b9-5e4894682aa1.jpg)
 
 The CPU usage in both snapshots is more than `80` percent per ProcDump setting.
 
 ### Locating suspects
 
-Wanna see what threads took CPU time ? Easy with `!runaway` command:
+Wanna see what threads took CPU time? Easy with `!runaway` command:
 
 [![runaway](https://cloud.githubusercontent.com/assets/14172414/17920765/f1429dd8-6a08-11e6-9d85-66dcbeca03d8.jpg)]
 (https://cloud.githubusercontent.com/assets/14172414/17920765/f1429dd8-6a08-11e6-9d85-66dcbeca03d8.jpg)
 
 There are 4 threads that took almost 5 sec of CPU time in 10 seconds.
 
-Simple math shows 4 threads *5 seconds = 20 seconds [ not 10 :) ]. I have multi-core processor, so it is okey.
+Simple math shows 4 threads *5 seconds = 20 seconds [ not 10 :) ]. I have the multi-core processor, so it is okay.
 
 ### NOTES
 
-The value is **aggregated time** taken by thread from the moment of creation. The longer application works, the higher numbers you'll get.
+The value is **aggregated time** taken by the thread from the moment of creation. The longer application works, the higher numbers you'll get.
 
-It is vital to have at least 2 snapshots to measure aggregated time growth in short interval.
+It is vital to have at least 2 snapshots to measure aggregated time growth in the short interval.
 
-The longer delay between snapshots, the higher chances not to meet same operation in both snapshots.
+The longer delay between snapshots, the higher chances not to meet the same operation in both snapshots.
 
-As a result snapshots may not bring closer to the reason.
+As a result, snapshots may not bring closer to the reason.
 
-### Do we suspect system threads ?
+### Do we suspect system threads?
 
 Next we gonna find *system* threads ( f.e. GC, Finalizer... ) via `!threads -special` command:
 
 [![threads_special](https://cloud.githubusercontent.com/assets/14172414/17920936/e4799074-6a09-11e6-80fc-0d71832a8f10.jpg)](https://cloud.githubusercontent.com/assets/14172414/17920936/e4799074-6a09-11e6-80fc-0d71832a8f10.jpg)
 
-Non of suspected time-consuming threads is system. It means user code provokes CPU usage.
+None of suspected time-consuming threads is the system. It means user code provokes CPU usage.
 
 ### NOTES
 
 [GC threads](https://msdn.microsoft.com/en-us/library/ee787088(v=vs.110).aspx#workstation_and_server_garbage_collection) would take noticeable CPU time in applications that produce high memory pressure ( a lot of allocations & tons of short lived objects ).
 
-The more objects stay in RAM, the more difficulty it gets for GC to cleanup.
+The more objects stay in RAM, the more difficult it gets for GC to clean up.
 
 ### Examine suspects one by one
 
@@ -134,7 +133,7 @@ The [regenerated code from snapshot](https://github.com/mitikov/KeepSitecoreSimp
 
 >        Thread.Sleep(TimeSpan.FromMinutes(5));
 
-### Why is StartupProcessor called ?
+### Why is StartupProcessor called?
 
 Switching to `3248` thread (aka #3 from `!runaway` ) shows us the exact reason:
 
