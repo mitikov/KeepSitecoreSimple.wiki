@@ -44,7 +44,7 @@ Once request processing is over, an object instance is [returned into the pool](
 
 ## Do not believe anything until you reproduce
 
-The game plan is to submit requests to Sitecore faster than it can process them, thereby forcing pool to be empty, and produce objects on each call.
+The game plan is to submit requests to Sitecore faster than it can process them.
 
 We'll create a 'SleepBaby.aspx' page that will be processed slowly, thus taking an application instance from the pool for a while:
 
@@ -66,7 +66,7 @@ We'll create a 'SleepBaby.aspx' page that will be processed slowly, thus taking 
 
 * Each request requires an instance of HttpApplication
 * The HttpApplication factory tries to get an HttpApplication from inner pool
-* Once pool becomes empty, new HttpApplation with inner collections of HttpModules is created
+* Once pool becomes empty, new HttpApplation with inner collections of HttpModules is created, thus message is printed into logs
 * Each further incoming request would provoke new HttpApplication creation together with all the HttpModules
 
 ## Summary of all the boring arguments
@@ -80,4 +80,5 @@ HttpApplication instances will not be created thanks to pooling implementation i
 Seeing these messages in log files means either:
 * A burst of traffic reached server - more requests than usually are to be processed
 * Requests are reaching server faster than it can process them
- 
+
+**Note**: The message is printed by `Sitecore.Nexus.Web.HttpModule` class constructor.
