@@ -1,5 +1,3 @@
-Welcome to the KeepSitecoreSimple wiki!
-
 ## Memory Dumps stuff
 
 ### General
@@ -34,6 +32,8 @@ Welcome to the KeepSitecoreSimple wiki!
 * [Profiling slow CMS operations](https://github.com/mitikov/KeepSitecoreSimple/wiki/Profiling-slow-CMS-operations)
 
 * [Getting the Disk Usage By Table report in SQL Server](https://github.com/mitikov/KeepSitecoreSimple/wiki/Getting-the-Disk-Usage-By-Table-report-in-SQL-Server)
+
+* [What is HttpModule initialized message about?](https://github.com/mitikov/KeepSitecoreSimple/wiki/'HttpModule-is-being-initialized'-mystery)
 
 ## How do Sitecore parts work?
 
