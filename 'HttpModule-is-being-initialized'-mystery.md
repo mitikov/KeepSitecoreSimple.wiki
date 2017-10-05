@@ -75,7 +75,7 @@ We'll create a 'SleepBaby.aspx' page that will be processed slowly, thus taking 
 
 These messages are **completely** expected when an application starts as it should create sufficient objects as it has concurrent requests.
 
-HttpApplication instances will not be created thanks to pooling implementation if the load is constant and server can handle them.
+HttpApplication instances will not be created thanks to pooling implementation if the load is constant and server can handle it.
 
 Seeing these messages in log files means either:
 * A burst of traffic reached server - more requests than usually are to be processed
