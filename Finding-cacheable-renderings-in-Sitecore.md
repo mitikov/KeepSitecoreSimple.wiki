@@ -11,27 +11,7 @@ Sitecore presentation concept is based on `renderings` that can set default `cac
 
 ![html_caching](https://user-images.githubusercontent.com/14172414/31218376-b3ff5c5c-a9ec-11e7-92f8-4f5054245530.png)
 
-Knowing that every shared field value is stored in `SharedFields` table, we can easily find the list of renderings that have caching configured:
-
-`SELECT [RenderingItem].ID as 'RenderingID', [RenderingItem].Name as 'RenderingName', [FieldDefinition].Name as 'Field', `
-
-`CASE `
-
-`WHEN ([Field].Value)='1' THEN 'Yes' ELSE 'No'`
-
-`END AS [Enabled]`
-
-`FROM [SharedFields] [Field]`
-
-`JOIN Items [RenderingItem] ON [Field].ItemId = [RenderingItem].ID`
-
-`JOIN Items [FieldDefinition] ON [Field].FieldId = [FieldDefinition].ID`
-
-`WHERE [Field].FieldId in (SELECT ID FROM Items WHERE ParentID='64CA39AE-89D3-4A78-B1F9-9E907CAAE6BC')`
-
-`AND [Field].[Value]='1'`
-
-`ORDER BY RenderingID`
+Knowing that every shared field value is stored in `SharedFields` table, we can [easily find the list of renderings that have caching configured](https://github.com/mitikov/KeepSitecoreSimple/files/1359059/find_cacheable_renderings.sql.txt).
 
 ## Inspecting Standard Values
 
@@ -47,4 +27,16 @@ Knowing that:
 
 ![cacheable_standard_values](https://user-images.githubusercontent.com/14172414/31222546-0a24e608-a9fa-11e7-98f1-915b2e049656.png)
 
+## Inspecting layout field for items
 
+One directly can assign/modify presentation on items. Knowing that:
+* Items do not store the whole `layout` information, but only `delta`
+* Latest Sitecore allows storing different presentation for different versions (so-called [Final layout](http://www.verndale.com/insights/blog/2017/february/what-you-need-to-know-about-sitecore-shared/))
+
+We can compose [one more SQL query](https://github.com/mitikov/KeepSitecoreSimple/files/1359057/inspect_layout.sql.txt).
+
+## Conclusions
+
+Re-using rendered markup is crucial for getting high throughput. 
+
+Even though Sitecore offers a powerful HTML caching mechanism, people start using it only after stepping into performance issues and high response rates.
