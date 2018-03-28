@@ -25,6 +25,13 @@ Chances of deadlocks are proportional to the query execution speed and workload.
 
 Taking into general database ideology/design to do fast operations via primary keys, chances of deadlocks are low.
 
+### What are the operations?
+
+SQL Server Profiler is capable of [collecting deadlock graphs](https://docs.microsoft.com/en-us/sql/relational-databases/performance/save-deadlock-graphs-sql-server-profiler) that will clearly state:
+* Which operations provoked deadlock
+* What resource got blocked?
+* Which query was killed?
+
 ### Solutions
 
 A) Most obvious one - let your son take whatever he wants, and start counting all over
