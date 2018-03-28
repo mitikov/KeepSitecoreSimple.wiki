@@ -48,6 +48,8 @@ Teach your son to move faster than Flash runs - he'll take whatever he wants bef
 
 In other words - speed up each operation execution by bringing in more resources and reducing the count of other operations to execute. You'll count faster without distractions (f.e. phone calls).
 
+The good place to start is to reduce the number of queries system produces by [increasing cache sizes](https://reasoncodeexample.com/2013/03/20/sitecore-cache-settings-for-slackers/).
+
 ***
 
 C) Reduce the necessity to count apples in the basket and reduce the frequency of your son taking apples.
