@@ -19,7 +19,7 @@ He already took a few apples out of the bag and will take more out.
 
 ![upset](https://user-images.githubusercontent.com/14172414/38006425-8b02de3c-3277-11e8-8c3e-cee3a0d8df70.jpg)
 
-Deadlock logically will happen if a few operations touch same data at the exact same time.
+Deadlock happens when a few operations touch same data at the exact same time.
 
 Chances of deadlocks are proportional to the query execution speed and workload.
 
@@ -47,11 +47,15 @@ C) Reduce the necessity to count apples in the basket and reduce the frequency o
 
 Fewer times those are happening, the less chance they'll be executed together.
 
-* Put a lock on a basket so that only one guy at a time can reach it
+***
+
+D) Put a lock on a basket so that only one guy at a time can reach it
 
 That is a no-way solution that will hurt everybody.
 
-* Re-design application to ensure the same set of data does not get concurrently accessed-modified
+***
+
+E) Re-design application to ensure the same set of data does not get concurrently accessed-modified
 
 That is not always possible to say the truth.
 
