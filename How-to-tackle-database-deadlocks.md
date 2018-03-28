@@ -65,7 +65,9 @@ That is not always possible to say the truth.
 
 In [retry pattern](https://docs.microsoft.com/en-us/azure/architecture/patterns/retry) you should trust. Sitecore ships with [DataProviders.Retryer](https://doc.sitecore.net/sitecore_experience_platform/82/setting_up_and_maintaining/xdb/platform/configure_sql_server_always_on) that is designed to retry the operation periodically a few times. It tackles both network issues, database engine failures, as well as deadlocks on 'Select' statements.
 
-1. Understand both the workload your database gets, and where is it coming from. [SQL Server Profiler](https://docs.microsoft.com/en-us/sql/tools/sql-server-profiler/start-sql-server-profiler) will help to find the workload, and your application source code - reasons.
+***
+
+Understand both the workload your database gets, and where is it coming from. [SQL Server Profiler](https://docs.microsoft.com/en-us/sql/tools/sql-server-profiler/start-sql-server-profiler) will help to find the workload, and your application source code - reasons.
 
 ## Summary
 
