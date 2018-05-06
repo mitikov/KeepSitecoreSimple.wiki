@@ -33,7 +33,7 @@ Run PerfView with default values and pick 'Thread Time' for collection:
 
 **NOTE**: Similar approach can be taken in [KUDU for Azure Web Apps](https://azure.microsoft.com/en-us/blog/remote-profiling-support-in-azure-app-service/).
 
-Request page in browser and wait for it to be loaded = congrats you have some data to check.
+Request page in the browser and wait for it to be loaded = congrats you have some data to check.
 
 ## Analysis Part (fun is here)
 
@@ -43,4 +43,18 @@ The first step is to verify needed process is there -> open `process summary` re
 
 ![https://user-images.githubusercontent.com/14172414/39616596-d6217abe-4fae-11e8-9a5e-0ea485a45b9f.png](https://user-images.githubusercontent.com/14172414/39616596-d6217abe-4fae-11e8-9a5e-0ea485a45b9f.png)
 
-The second step is to see what are threads doing during in the trace -> navigate to `advanced` -> `thread time`:
+The second step is to see what are threads doing during in the trace -> navigate to `advanced` -> `thread time`.
+
+`CPU` **VS** `Blocked` time indicates tons of blocking takes place: 
+
+![block_vs_CPU](https://user-images.githubusercontent.com/14172414/39669826-c17ad462-5129-11e8-8928-f6c0a1a94514.png)
+
+Let's do `a right click` on `blocked` -> `include item` -> switch to `Flame Graph` view  to inspect code affected from blockings.
+
+Despite blocking is expected for certain threads (f.e. thread pool threads, filewatchers, heartbeat), they appear on our view. 
+
+Let's filter them out by top right input **ExcPats**: `FileWatcher;semaphore;heartbeat;scheduler`
+
+The next step is to watch only Sitecore-logic by adding `Sitecore` filter for **IncPats**
+
+The last step is to set the **Fold%** = to fish only for big haul:
