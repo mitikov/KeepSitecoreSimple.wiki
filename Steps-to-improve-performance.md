@@ -90,4 +90,7 @@ While JIT gives a flexibility of moving code between platforms, it still needs t
  
 <img width="829" alt="jit_is_expencive" src="https://user-images.githubusercontent.com/14172414/39746157-1c9a883e-52dc-11e8-9a2c-867e6ba75c1d.png">
 
-Jitting Main assemblies brings us to
+Should we have admin access, NGen largest assemblies will be beneficial for us:
+
+<img width="655" alt="ngen" src="https://user-images.githubusercontent.com/14172414/39746656-91261bf4-52dd-11e8-96e0-0f90b3f80457.png">
+
