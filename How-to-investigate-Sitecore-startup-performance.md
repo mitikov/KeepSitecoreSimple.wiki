@@ -11,7 +11,9 @@ Actions to take:
 
 If you pick fighting as I do, the question is - whom to fight with?
 
-Do you wanna [fight windmills](https://en.wikipedia.org/wiki/Don_Quixote) or tackle actual problem?
+Do you wanna [fight windmills](https://en.wikipedia.org/wiki/Don_Quixote) or tackle an actual problem?
+
+If you are interested in end results rather than investigation flow, just [click here](https://github.com/mitikov/KeepSitecoreSimple/wiki/Steps-to-improve-performance).
 
 ### Step uno - know your enemy
 
