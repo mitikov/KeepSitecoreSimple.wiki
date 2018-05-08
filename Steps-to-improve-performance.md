@@ -94,3 +94,33 @@ Should we have admin access, NGen largest assemblies will be beneficial for us:
 
 <img width="655" alt="ngen" src="https://user-images.githubusercontent.com/14172414/39746656-91261bf4-52dd-11e8-96e0-0f90b3f80457.png">
 
+## Sitecore configurations
+
+A) Do we need xslWatcher/media upload watchers locally? no = remove from web.config
+
+B) Do we use [ExM](https://doc.sitecore.net/email_experience_manager)? no -> disable it by 'exmEnabled:define' in web.config. It is quite costly as brings [Rebus](https://github.com/rebus-org/Rebus) with own threadpool & constant CPU pressure =\
+
+C) Do we need diagnostic data? No = modify settings:
+* name="Counters.Enabled" value="**false**"
+* name="Statistics.CollectRenderingData" value="**false**" 
+
+D) Do we need diagnostics? No = remove any processor having 'Diagnostics' in its name:
+
+* processor type="Sitecore.Pipelines.HttpRequest.BeginDiagnostics, Sitecore.Kernel"
+* processor type="Sitecore.Pipelines.HttpRequest.EndDiagnostics, Sitecore.Kernel"
+* hook type="Sitecore.Diagnostics.HealthMonitorHook, Sitecore.Kernel"
+* hook type="Sitecore.Diagnostics.MemoryMonitorHook, Sitecore.Kernel"
+* processor type="Sitecore.Pipelines.Loader.ShowVersion, Sitecore.Kernel"
+
+***
+
+### Summary
+
+The system performance is proportional to the number of operations it must complete.
+
+Less work = faster;
+
+More computing power = faster;
+
+
+
