@@ -4,9 +4,7 @@
 
 The price to pay is [loading/inspecting](https://github.com/davidebbo/WebActivator/blob/8a21247a5bdc61af3077bafceac602a9cb236875/WebActivator/ActivationManager.cs#L111) the whole `bin` folder. 
 
-The Sitecore-way of executing code upon startup is `initialize` pipeline, and that what is done now.
-
-**Impact**: Saves at least a few seconds: 
+The Sitecore-way of executing code upon startup is `initialize` pipeline, and that what is done now:
 
 <img width="709" alt="webactivatorex" src="https://user-images.githubusercontent.com/14172414/39741049-cab1fe3c-52ca-11e8-9b41-aaa51f928340.png">
 
