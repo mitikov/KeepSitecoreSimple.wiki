@@ -124,7 +124,7 @@ More computing power = faster;
 
 * Image load 57.4 sec -> 26.7 sec (!)
 * Total MSec JIT compiling : 13,2 -> 2,363 sec (!)
-* Home page load -> faster tahn 30 sec for 'cold' start
+* Home page load -> ~25 sec for 'cold' start
 * No **csc** recorded
 
 We are only getting started.
