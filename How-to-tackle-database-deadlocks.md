@@ -10,7 +10,7 @@ Your son has started picking red apples for his friends at the same time you sta
 
 He already took a few apples out of the bag and will take more out.
 
-![apple_deadlock](https://user-images.githubusercontent.com/14172414/38006107-31100252-3276-11e8-829d-41daa635778a.jpg)
+![deadlock](https://user-images.githubusercontent.com/14172414/39905104-3a59ad1c-550e-11e8-96cf-e330b24953fd.jpg)
 
 * On the one hand, you cannot continue counting apples till your son takes whatever he wants
 * On the other hand, your son cannot take more as he knows he'll mess up your calculations
