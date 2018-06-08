@@ -30,7 +30,7 @@ Once you push `Start Collection` data needed in 98% cases is already picked.
 
 Please do **NOT** collect profiles longer than a few minutes.
 
-The demo is to investigate what affects Experience Editor opening performance.
+The demo is to investigate what affects Experience Editor opening performance, preparation = login to Sitecore.
 
 ### Collection time
 
