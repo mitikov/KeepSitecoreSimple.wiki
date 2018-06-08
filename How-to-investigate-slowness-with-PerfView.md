@@ -39,4 +39,15 @@ Please refer to [the video](https://www.youtube.com/edit?o=U&video_id=vKZFEpy8sJ
 
 ### Analysis time
 
-Definitive description of the steps from [How to analyze the PerfView profile with thread time](https://www.youtube.com/watch?v=lJnpT2bq7HA) data video:
+The definitive description of the steps from [How to analyze the PerfView profile with thread time](https://www.youtube.com/watch?v=lJnpT2bq7HA) data video:
+
+* Advanced group already ships with a cooked report `Thread Time (with Tasks) Stacks` - just open it
+* Add the values to the `IncPats` textbox to filter out tons of non-needed data:
+  * `Sitecore` to only include frames having smth to do with our application
+  * `System.Web` to only include frames dealing with Web operation. This shall filter out FileWatchers and background operations
+* Find the heaviest thread by ordering frames `Inc` column and adding it to `IncPats` filter
+* Hiding the noise done by fast operations by setting `Folding` to a few %
+* There are well-known empty methods that do not cause any load and can be `Folded` to simplify the graph:
+  * CorePipeline.Run -> just invoke processors one-by-one
+  * dynamicClass -> Sitecore Reflection feature allowing fastest method call
+* Swithcing to the `Flame graph` view we can hover over bars to find what slows us down
