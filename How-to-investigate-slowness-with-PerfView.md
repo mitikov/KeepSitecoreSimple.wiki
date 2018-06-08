@@ -23,8 +23,8 @@ Once you push `Start Collection` data needed in 98% cases is already picked.
 
 ### Step dos - prepare the operation
 
-1. The closer profiling session matches the `slow` operation start, the more usefull information you have.
-1. A few 20-second long profiles are far better than one hour long
+1. The closer profiling session matches the `slow` operation start, the more useful information you have.
+1. A few 2 long profiles are far better than one hour long
 
 Please do **NOT** collect profiles longer than a few minutes.
 
@@ -35,4 +35,8 @@ In the demo we are interested to investigate what affects Experience Editor open
 1. Request Experience Editor page
 1. Stop collection after page fully loaded
 
-The video
+Please refer to [the video](https://www.youtube.com/edit?o=U&video_id=vKZFEpy8sJ0) for more details.
+
+### Analysis time
+
+Definitive description of the steps from [How to analyze the PerfView profile with thread time](https://www.youtube.com/watch?v=lJnpT2bq7HA) data video:
