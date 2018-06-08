@@ -11,7 +11,7 @@ The game plan is:
 
 ### Step uno - configure profiling
 
-We'll use the free [PerfView](https://github.com/Microsoft/perfview/blob/master/documentation/Downloading.md) developed by [Microsoft performance architects](https://channel9.msdn.com/Shows/Defrag-Tools/Defrag-Tools-113-PerfView-Part-1) - just 2 clicks to collect the needed data:
+We'll use the free [PerfView](https://github.com/Microsoft/perfview/blob/master/documentation/Downloading.md) by [Microsoft](https://channel9.msdn.com/Shows/Defrag-Tools/Defrag-Tools-113-PerfView-Part-1) - just 2 clicks to collect the needed data:
 
 <img width="284" alt="perfview-collect" src="https://user-images.githubusercontent.com/14172414/41093553-36e6b190-6a7e-11e8-80e7-7c6c606765cb.png">
 
