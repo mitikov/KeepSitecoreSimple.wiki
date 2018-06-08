@@ -49,20 +49,20 @@ The definitive description of the steps from [How to analyze the PerfView profil
 * Advanced group already ships with a cooked report `Thread Time (with Tasks) Stacks` - just open it
 * Add the values to the `IncPats` textbox to filter out tons of non-needed data:
   * `Sitecore` to only include frames having smth to do with our application
-  * `System.Web` to only include frames dealing with Web operation. This shall filter out FileWatchers and background operations
+  * `System.Web` to only include frames dealing with Web operations (filter out FileWatchers and background workers)
 * Find the heaviest thread by ordering frames `Inc` column and adding it to `IncPats` filter
 * Hiding the noise done by fast operations by setting `Folding` to a few %
-* There are well-known empty methods that do not cause any load and can be `Folded` to simplify the graph:
+* There are well-known empty methods that do not cause any load and can be `Folded` to simplify the graph, examples:
   * CorePipeline.Run -> just invoke processors one-by-one
   * dynamicClass -> Sitecore Reflection feature allowing fastest method call
 * Switching to the `Flame graph` view we can hover over bars to find what slows us down
 
-Our example shows `System.Web.Compilation.BuildManager.GetCompiledType` consumes a big pile of time
+Our example shows `System.Web.Compilation.BuildManager.GetCompiledType` consumes a big pile of time.
 
 ### What is next?
 
 * Review the [source code](https://referencesource.microsoft.com/#System.Web/Compilation/BuildManager.cs,716e7339c13ede56) for any obvious reason
 * [Debug the code with runtime values](https://github.com/mitikov/KeepSitecoreSimple/wiki/Debugging-framework-internals-without-source-code) to see what is so specific here 
-* Create a [micro-benchmark](https://github.com/dotnet/BenchmarkDotNet) with current code **VS** suggested to measure is
+* Create a [micro-benchmark](https://github.com/dotnet/BenchmarkDotNet) with current code **VS** suggested measuring the performance gain/win
 
 ![perfview_summary](https://user-images.githubusercontent.com/14172414/41148463-a169906a-6b3b-11e8-9dfd-c7f0925c65ac.jpg)
