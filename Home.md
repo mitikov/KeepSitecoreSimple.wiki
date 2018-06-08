@@ -29,9 +29,13 @@
 
 * [Debugging framework internals without source code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Debugging-framework-internals-without-source-code)
 
+* [Profiling slow code](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-investigate-slowness-with-PerfView)
+
 * [Profiling slow CMS operations](https://github.com/mitikov/KeepSitecoreSimple/wiki/Profiling-slow-CMS-operations)
 
 * [Getting the Disk Usage By Table report in SQL Server](https://github.com/mitikov/KeepSitecoreSimple/wiki/Getting-the-Disk-Usage-By-Table-report-in-SQL-Server)
+
+* [Database deadlocks, how to fight back?](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-tackle-database-deadlocks)
 
 * [What is HttpModule initialized message about?](https://github.com/mitikov/KeepSitecoreSimple/wiki/'HttpModule-is-being-initialized'-mystery)
 
