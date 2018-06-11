@@ -34,11 +34,11 @@ The demo is to investigate what affects Experience Editor opening performance, p
 
 ### Collection time
 
+Main points from [How to collect performance profiles for slow pages by PerfView](https://www.youtube.com/watch?v=vKZFEpy8sJ0):
+
 1. Start the collection
 1. Perform slow operation (Request Experience Editor page)
 1. Stop collection after page fully loaded
-
-Please refer to [the video](https://www.youtube.com/edit?o=U&video_id=vKZFEpy8sJ0) for more details.
 
 ### Analysis time
 
