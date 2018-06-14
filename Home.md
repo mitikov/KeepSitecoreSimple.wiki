@@ -25,9 +25,9 @@
 
 * [When Fiddler](https://github.com/mitikov/KeepSitecoreSimple/wiki/When-Fiddler) - when a snapshot of browser-server activity is valuable, and how to investigate it.
 
-* [Why does site recycle or crash from IIS logs](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-does-site-recycle-or-crash-from-IIS-logs) - analyzing IIS log entries written into Windows Event Logs to find reasons for site recycle.
+* [Why does site recycle or crash from IIS logs](https://github.com/mitikov/KeepSitecoreSimple/wiki/Why-does-site-recycle-or-crash-from-IIS-logs) - analyzing Windows Event Logs to find reasons for site crashes/recycles.
 
-* [Debugging framework internals without source code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Debugging-framework-internals-without-source-code) - in order to debug the program you need PDBs. What if you do not have them?
+* [Debugging framework internals without source code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Debugging-framework-internals-without-source-code) - what if you do not have PDBs but want to debug the program?
 
 * [Profiling slow code](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-investigate-slowness-with-PerfView) - how to get an understanding in 2 minutes why the certain operation is slow. 
 
