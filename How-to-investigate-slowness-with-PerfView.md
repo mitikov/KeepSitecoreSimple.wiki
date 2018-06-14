@@ -1,12 +1,12 @@
 ## Agenda
 
-The article shows how to figure out where the delay is coming from.
+The article shows how to get an understanding how time is spent between methods in a given scenario.
 
 We'll try to understand the nature of the Experience Editor opening speed and potential steps to improve it.
 
 The game plan is:
 * Record the video showing what are threads doing
-* Find the `slow` operation in the video
+* Find the `slow` operation in the video by filtering other participants
 * Figure out what makes it slow
 
 ### Step uno - configure profiling
@@ -56,6 +56,8 @@ The definitive description of the steps from [How to analyze the PerfView profil
   * CorePipeline.Run -> just invoke processors one-by-one
   * dynamicClass -> Sitecore Reflection feature allowing fastest method call
 * Switching to the `Flame graph` view we can hover over bars to find what slows us down
+  * The wider bar - the more time spent there
+  * Colors do not matter, they were picked to easily distinguish different frames
 
 Our example shows `System.Web.Compilation.BuildManager.GetCompiledType` consumes a big pile of time.
 
