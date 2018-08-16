@@ -20,6 +20,14 @@ To cut long story short `for_each_module` command is exactly what we need, thus 
 
 The script would enumerate the modules loaded into the process, and will save them to `c:\Dumps\` folder.
 
+## Life is not that easy
+
+CLR is getting optimized heavily these days - the command might not know anything about recent changes and could produce an incomplete list of assemblies.
+
+The issue can be tackled by requesting data via [Microsoft.Diagnostics.Runtime](https://github.com/Microsoft/clrmd) native debugger interface - you'll get accurate pointers to loaded assembly.
+
+The remaining part is to read stream & save it - cudos to [ManagedDumpAssembliesFetcher](https://github.com/zvirja/ManagedDumpAssembliesFetcher).
+
 ## Comments
 
 1. The command does **not** differentiate between _native_ and _managed_ assemblies, so will save all
