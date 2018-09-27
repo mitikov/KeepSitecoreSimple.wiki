@@ -83,8 +83,7 @@ The CPU usage in both snapshots is more than `80` percent per ProcDump setting.
 
 Wanna see what threads took CPU time? Easy with `!runaway` command:
 
-[![runaway](https://cloud.githubusercontent.com/assets/14172414/17920765/f1429dd8-6a08-11e6-9d85-66dcbeca03d8.jpg)]
-(https://cloud.githubusercontent.com/assets/14172414/17920765/f1429dd8-6a08-11e6-9d85-66dcbeca03d8.jpg)
+[![runaway](https://cloud.githubusercontent.com/assets/14172414/17920765/f1429dd8-6a08-11e6-9d85-66dcbeca03d8.jpg)](https://cloud.githubusercontent.com/assets/14172414/17920765/f1429dd8-6a08-11e6-9d85-66dcbeca03d8.jpg)
 
 There are 4 threads that took almost 5 sec of CPU time in 10 seconds.
 
