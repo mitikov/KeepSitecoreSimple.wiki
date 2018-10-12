@@ -15,7 +15,7 @@ We'll use the free [PerfView](https://github.com/Microsoft/perfview/blob/master/
 
 <img width="284" alt="perfview-collect" src="https://user-images.githubusercontent.com/14172414/41093553-36e6b190-6a7e-11e8-80e7-7c6c606765cb.png">
 
-Important to select `Thread Time`:
+Important to select **ALL CHECKBOXES** as `Thread Time` is unchecked by default:
 
 <img width="648" alt="perfview_2018-06-07_17-54-47" src="https://user-images.githubusercontent.com/14172414/41093269-79780604-6a7d-11e8-8a34-58119cd0b101.png">
 
