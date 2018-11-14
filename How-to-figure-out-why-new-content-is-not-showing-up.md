@@ -21,6 +21,73 @@ Being a part of HTTP protocol definition, the header could be processed by any n
 
 CDN stands for content delivery network and usually acts as a caching layer for media (videos, images)...
 
+No matter how fast your server hard drive is, it still has limited speed. Content delivery network logically is an additional drive with almost infinite speed.
+
 Since CDN knows nothing about content change, it would keep on serving old content.
 
-The typical solution in this case is to tell CDN data was changed (through)
+The typical solution is to tell CDN data was changed (through CDN API, usually call certain handler).
+
+### Kernel-level cache
+
+[Hypertext Transfer Protocol Stack](https://docs.microsoft.com/en-us/iis/get-started/introduction-to-iis/introduction-to-iis-architecture#hypertext-transfer-protocol-stack-httpsys) (aka HTTP.sys driver) provides kernel-level caching:
+
+![request_processing_pipeline](https://user-images.githubusercontent.com/14172414/48455534-8b4f4800-e7f6-11e8-8bec-be90d5379b35.png)
+
+In human readable language - request [may be processed](https://support.microsoft.com/en-us/help/817445/instances-in-which-http-sys-does-not-cache-content) without even reaching your application!
+
+Although the approach improves throughput rate for requests, chances are it might show obsolete content.
+
+### User-mode cache
+
+IIS User-mode caching is designed to [fulfill Kernel-level cache limitations](https://support.microsoft.com/en-us/help/817445/instances-in-which-http-sys-does-not-cache-content) and can be easily configured via UI:
+
+![user-mode-cache](https://user-images.githubusercontent.com/14172414/48456113-cbafc580-e7f8-11e8-96d8-89d3dee5b274.PNG)
+
+And would result in configuration generated:
+
+        <caching>
+
+            <profiles>
+
+                <add extension=".keepSitecoreSimple" policy="CacheForTimePeriod" kernelCachePolicy="DontCache" duration="00:00:30" varyByHeaders="x-header" varyByQueryString="publish" />
+
+            </profiles>
+
+        </caching>
+
+### ASP.NET Output caching
+
+ASP.NET [allows re-using produced markup](https://docs.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/controllers-and-routing/improving-performance-with-output-caching-cs) noticeably reducing the performance cost of request processing.
+
+Output caching is vital for highly-loaded applications - exchanges expensive CPU for relatively-cheap RAM.
+
+Needless to say [pure ASP.NET caching engine](https://referencesource.microsoft.com/#System.Web/Cache/OutputCache.cs,45a1067aed6000ee) knows nothing about Sitecore publishing mechanisms, thus would not refresh itself automatically.
+
+### Sitecore HTML caching
+
+[Sitecore analogue of ASP.NET Output HTML caching](https://sitecorebasics.wordpress.com/2011/10/30/basics-of-html-caching/) that gets cleared whenever `publish:end:remote` [event is processed by CD server](https://github.com/mitikov/KeepSitecoreSimple/wiki/Event-Queues.-Why-%3F-How-%3F-When-%3F) for sites defined in HtmlCacheClearer configuration:
+
+<event name="publish:end:remote" >
+
+      <handler type="Sitecore.Publishing.HtmlCacheClearer, Sitecore.Kernel" method="ClearCache">
+
+        <sites hint="list" >
+
+          <site>website</site>
+
+          <site>CustomSite</site>
+      </sites>
+
+Whenever Sitecore HtmlCacheClearer runs, it leaves a message in logs: 
+
+> INFO HtmlCacheClearer done.
+
+### Content Search API
+
+Sitecore data units (items) are stored in hierarchical format that can be inspected via following techniques:
+* [Sitecore Query](https://community.sitecore.net/technical_blogs/b/sitecorejohn_blog/posts/sitecore-query-cheat-sheet) - gets expensive in terms of CPU as touches all application buisness logic (like access)
+* [Fast Query](https://sdn.sitecore.net/upload/sdn5/developer/using%20sitecore%20fast%20query/using%20sitecore%20fast%20query001.pdf) - translated into direct SQL query -> gets slower over time as volume of content grows + becomes a bottleneck in loaded solutions
+
+Content Search API brings following advantages:
+
+ as a data source for renderings drives fast navigation via content hierarchies 
