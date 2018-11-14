@@ -6,6 +6,12 @@ Despite new content was successfully to the live site, old data is still shown.
 
 Although new data lives in the database, old one is still owns the show - must be cached somewhere around. 
 
+The article has a few major parts:
+
+1. Describe caching layers 
+1. Checking which layer stores obsolete content
+1. Collect sufficient data set to track the
+
 ## Caching layers
 
 ### HTTP caching 
@@ -84,10 +90,62 @@ Whenever Sitecore HtmlCacheClearer runs, it leaves a message in logs:
 
 ### Content Search API
 
-Sitecore data units (items) are stored in hierarchical format that can be inspected via following techniques:
-* [Sitecore Query](https://community.sitecore.net/technical_blogs/b/sitecorejohn_blog/posts/sitecore-query-cheat-sheet) - gets expensive in terms of CPU as touches all application buisness logic (like access)
+Sitecore data units (items) are stored in a hierarchical format that can be inspected via the following techniques:
+* [Sitecore Query](https://community.sitecore.net/technical_blogs/b/sitecorejohn_blog/posts/sitecore-query-cheat-sheet) - gets expensive in terms of CPU as touches all application business logic
 * [Fast Query](https://sdn.sitecore.net/upload/sdn5/developer/using%20sitecore%20fast%20query/using%20sitecore%20fast%20query001.pdf) - translated into direct SQL query -> gets slower over time as volume of content grows + becomes a bottleneck in loaded solutions
 
-Content Search API brings following advantages:
+Content Search API brings the following advantages acting as a data source:
 
- as a data source for renderings drives fast navigation via content hierarchies 
+* Fast navigation via content hierarchies thanks to each item document knows all parents
+* Possibility to configure separate index per logical entity (like news) whitelisting only needed fields
+
+The job to update index is triggered on `publish:end`- at the same time when HTML cache is cleaned. 
+
+While it takes time for a crawling job to finish indexing until that time index has obsolete data.
+
+Should a dependant control utilize Sitecore HTML caching, it [must be configured to be cleared on index update](https://doc.sitecore.net/sitecore_experience_platform/setting_up_and_maintaining/search_and_indexing/indexing/indexdependent_html_caching) so that fresh markup is cached:
+
+![indexdependent](https://user-images.githubusercontent.com/14172414/48461162-44b91800-e80d-11e8-9b96-161c865d5e9a.png)
+
+### Sitecore internal caching architecture
+
+Sitecore caching layer is automatically scavenged [whenever data change event is registered in Event Queue](https://github.com/mitikov/KeepSitecoreSimple/wiki/Event-Queues.-Why-%3F-How-%3F-When-%3F).
+
+## Checking which layer stores obsolete content
+
+### Browser and CDN caching
+
+Those could be bypassed by requesting the page from server that hosts an application - opening browser in incognito mode on CD server.
+
+### IIS-level mode
+
+[Failed Request Event Buffering (FREB) is the best way to find out whether or not your request gets cached.](https://docs.microsoft.com/en-us/iis/manage/managing-performance-settings/walkthrough-iis-output-caching#troubleshoot-caching).
+
+Alternatively you can temporary [disable Kernel/User caching layer](https://docs.microsoft.com/en-us/iis/configuration/system.webserver/caching/):
+
+`<system.webServer>`
+
+    <caching enabled="false" enableKernelCache="false" />
+
+`</system.webServer>`
+
+### ASP.NET Output cache
+
+ASP.NET output caching will unlikely be culprit as Sitecore does not support it - as old data still shown.
+
+Nevertheless, you still could hunt for `OutputCacheAttribute` usages in your project.
+
+### Sitecore caching layer
+
+Sitecore caching layer can be cleaned via `sitecore/admin/cache.aspx` page.
+
+If manual cache scavenge helps, obsolete data left in cache.
+
+### Indexing engine
+
+By default, indexing queries are written into the Search log - one can locate query and replay it via search engine UI (Azure Search Portal/Solr Admin/Luke)
+
+## Collecting diagnostic data 
+
+Game plan:
+* 
