@@ -148,4 +148,53 @@ By default, indexing queries are written into the Search log - one can locate qu
 ## Collecting diagnostic data 
 
 Game plan:
-* 
+1. Configure CM to [write whatever was published into the logs](https://github.com/mitikov/KeepSitecoreSimple/wiki/Investigating-why-something-was-not-published)
+1. Configure CD to print event processing duration by Sitecore.config change: `<events timingLevel="high">`
+1. Modify item -> write down ItemId along with old/new values 
+1. Collect [a full memory snapshot of Sitecore](https://kb.sitecore.net/articles/758511) from CD server to act as a base line
+1. Prepare but (not start) [dynamic code profiling on CD](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-investigate-slowness-with-PerfView) to record how remote events are being processed by CD
+1. Trigger publish from CM and start collection of performance profile on CD
+1. Stop dynamic profiling ~30 seconds after publishing is over
+1. Collect [a full memory snapshot of Sitecore](https://kb.sitecore.net/articles/758511) from CD server to be compared with 'before'
+1. Navigate to the 'faulting' page that shows 'obsolete' content and save its markup to HTML
+1. Make a screenshot of the page and highlight the area with 'old' content
+1. Collect the content of the publishing target 'EventQueue' table -> SELECT * FROM [EventQueue] ORDER BY [Stamp] DESC
+1. Grab Sitecore logs + configs generated/used during test from CM and CD
+
+## Investigation part
+
+### Inspect CM logs
+Open 'CM' logs and verify item publish event was recorded indeed. It happens item was not published due to some restrictions that are explained in message:
+
+`INFO ##Publish Item: Name=Sample Item, Uri=sitecore://master/{c13d6961-df4a-418a-a20c-60673b356207}?lang=nl-NL&ver=1, Operation=Updated, ChildAction=Allow, Explanation=Version 'nl-NL_1' was published.`
+
+### Find event stamp in EventQueue export
+
+Open EventQueue export and locate `SavedItemRemoteEvent` that matches itemId - write down the stamp, we'll use it later:
+
+![queued_event_parsed](https://user-images.githubusercontent.com/14172414/48468935-49d79080-e828-11e8-89e4-1b895273b61c.PNG)
+
+
+### Find last processed Event by CD
+
+Sitecore would keep last processed timestamp in memory.
+
+We'll [extract in-memory last processed timestamp](https://github.com/mitikov/MemoryAnalysis/wiki/Intro-to-memory-snapshots-analysis) and compare it with `ItemId` known stamp:
+
+![in_memory_last_timestamp](https://user-images.githubusercontent.com/14172414/48469366-a2f3f400-e829-11e8-9200-11e8b0025938.PNG)
+
+Should in-memory stamp be smaller than our item Event = eventQueue processing lag = [processing speed should be checked via PerfView profile](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-investigate-slowness-with-PerfView)
+
+We'll take a look at cases when in-memory stamp is larger, meaning obsolete data left in some caching layer.
+
+### Find match in memory
+
+An old content (markup) is to be located by string match in memory snapshot:
+
+`!strings /m:oldValue`
+
+Followed by `!gcroot` command we'll get an understanding which object owns the data:
+
+![root_for_old_content](https://user-images.githubusercontent.com/14172414/48470022-4560a700-e82b-11e8-9b98-1550b180f5fc.PNG)
+
+[Application code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Loading-application-code-from-Memory-Dump) can be re-generated from memory snapshot and cache cleanup algorigthms questioned.
