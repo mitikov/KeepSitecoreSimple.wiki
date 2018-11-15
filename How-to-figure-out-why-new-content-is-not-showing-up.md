@@ -8,32 +8,32 @@ Although new data lives in the database, old one is still owns the show - must b
 
 The article has a few major parts:
 
-1. Describe caching layers 
-1. Checking which layer stores obsolete content
-1. Collect sufficient data set to track the cause
+1. [Describe caching layers](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-figure-out-why-new-content-is-not-showing-up#caching-layers)
+1. [Check which layer stores obsolete content](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-figure-out-why-new-content-is-not-showing-up#checking-which-layer-stores-obsolete-content)
+1. [Collect sufficient data set to track the cause](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-figure-out-why-new-content-is-not-showing-up#collecting-diagnostic-data)
 
 ## Caching layers
 
-### HTTP caching 
-Browser [caches whatever it is asked to](https://tools.ietf.org/html/rfc7234#section-5.2) (f.e. headers like [Cache-Control](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)).
+Looking an a simplified schema you should start understanding how funny it is to investigate causes of some content missing checking Sitecore logs only:
 
-Requesting `https://doc.sitecore.net` from [Fiddler composer](https://github.com/mitikov/KeepSitecoreSimple/wiki/When-Fiddler) is a good example:
+![caching_simplified](https://user-images.githubusercontent.com/14172414/48527997-07659080-e8c8-11e8-9f0a-ffc17cbf03af.png)
+
+### HTTP caching 
+Browser [caches whatever it is asked to](https://tools.ietf.org/html/rfc7234#section-5.2) (f.e. headers like [Cache-Control](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)) - request any enterprise-scale site from [Fiddler composer](https://github.com/mitikov/KeepSitecoreSimple/wiki/When-Fiddler) for a good example:
 
 ![sample](https://user-images.githubusercontent.com/14172414/48404166-abd1c080-e76a-11e8-93ec-76e4896234dc.PNG)
 
-Being a part of HTTP protocol definition, the header could be understood and cached by any network device (f.e. proxy).
+Being a part of HTTP protocol definition, headers could be understood and cached by any network device (f.e. proxy).
 
-### CDN caching 
+### Content delivery network
 
-CDN stands for content delivery network and usually acts as a caching layer for media (videos, images)...
+Content delivery network (aka CDN) typically acts as a caching layer for media (videos, images)...
 
-No matter how fast your server hard drive is, it still has limited speed. Content delivery network logically is an additional drive with almost infinite speed: 
+No matter how fast your server hard drive is, it still has limited speed; CDN logically is an additional drive with almost infinite speed that acts as cache middleware: 
 
 ![CDN_Picture](https://user-images.githubusercontent.com/14172414/48524383-0a0db900-e8bb-11e8-9ffd-453268c47975.jpg)
 
-Since CDN knows nothing about content change, it would keep on serving old content.
-
-The typical solution is to tell CDN data was changed (through CDN API, usually call certain handler).
+Since CDN knows nothing about content change, it would keep on serving old content unless explicitly told to refresh cache (through CDN API - call 'clear' handler).
 
 ### Kernel-level cache
 
@@ -105,7 +105,7 @@ The job to update index is triggered on `publish:end`- at the same time when HTM
 
 While it takes time for a crawling job to finish indexing until that time index has obsolete data.
 
-Should a dependant control utilize Sitecore HTML caching, it [must be configured to be cleared on index update](https://doc.sitecore.net/sitecore_experience_platform/setting_up_and_maintaining/search_and_indexing/indexing/indexdependent_html_caching) so that fresh markup is cached:
+Should an index-dependant control rely on Sitecore HTML caching, it [must be configured to be cleared on index update](https://doc.sitecore.net/sitecore_experience_platform/setting_up_and_maintaining/search_and_indexing/indexing/indexdependent_html_caching) to tackle time between indexing started and ended:
 
 ![indexdependent](https://user-images.githubusercontent.com/14172414/48461162-44b91800-e80d-11e8-9b96-161c865d5e9a.png)
 
@@ -131,9 +131,11 @@ Alternatively you can temporary [disable Kernel/User caching layer](https://docs
 
 `</system.webServer>`
 
+Should caching be the culprit, it would constantly bother you and would be identified during development stage.
+
 ### ASP.NET Output cache
 
-ASP.NET output caching will unlikely be culprit as Sitecore does not support it - as old data still shown.
+ASP.NET output caching will unlikely be culprit as Sitecore does not support it - as old data always shown.
 
 Nevertheless, you still could hunt for `OutputCacheAttribute` usages in your project.
 
@@ -145,7 +147,9 @@ If manual cache scavenge helps, obsolete data left in cache.
 
 ### Indexing engine
 
-By default, indexing queries are written into the Search log - one can locate query and replay it via search engine UI (Azure Search Portal/Solr Admin/Luke)
+By default, indexing queries are written into the Search log - one can locate query and replay it via search engine UI (Azure Search Portal/Solr Admin/Luke).
+
+Alternatively in Content Editor you can navigate to newly published item in publishing target database (web), and trigger `Re-Index Tree` from `Developer` ribbon (hidden by default -> right click in empty ribbon space to bring it up).
 
 ## Collecting diagnostic data 
 
@@ -176,7 +180,6 @@ Open EventQueue export and locate `SavedItemRemoteEvent` that matches itemId - w
 
 ![queued_event_parsed](https://user-images.githubusercontent.com/14172414/48468935-49d79080-e828-11e8-89e4-1b895273b61c.PNG)
 
-
 ### Find last processed Event by CD
 
 Sitecore would keep last processed timestamp in memory.
@@ -199,4 +202,17 @@ Followed by `!gcroot` command we'll get an understanding which object owns the d
 
 ![root_for_old_content](https://user-images.githubusercontent.com/14172414/48470022-4560a700-e82b-11e8-9b98-1550b180f5fc.PNG)
 
-[Application code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Loading-application-code-from-Memory-Dump) can be re-generated from memory snapshot and cache cleanup algorigthms questioned.
+[In-memory application code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Loading-application-code-from-Memory-Dump) can be re-generated from snapshot and cache cleanup algorigthms questioned.
+
+## BONUS - typical reasons
+
+To show my appreciation of you reading all the way to here, I'll give a list of scenarios known to me:
+
+1. `EnableEventQueues` setting is `false` in Sitecore configuration = remote events are not replayed = nobody clears in-memory cache
+1. Multiple servers with same `InstanceName` = remote event is marked as processed by instance = another one with same name will skip it = old data remains in process memory. Leaving non-blank `InstanceName` setting in Azure WebApps with enabled autoscaling = problem.
+1. [Multiple worker processeses](https://stackoverflow.com/questions/2151251/asp-net-web-garden-how-many-worker-processes-do-i-need) (`Application pool` -> `Advanced Settings` -> `Maximum Worker Processes`) = previous, but tricker to detect. Should you have a single CD and phantom cache problems, I'd suggest double check this point.
+1. Last processed timestamp in `Properties` table is set to a crazy high value, thereby causing new events not to be picked - before/after memory snapshot would indicate that; solution is to remove keys with `_lastProcessed` from Properties table & restart application.
+1. Custom sites not added to the `HtmlCacheClearer` list - just add it.
+1. Index-dependent component does not have `clear on index update` set - thus HTML cache gets populated before index update job finishes - just add it .
+1. Too many changes (> configured index rebuild threshold) published = full index rebuild + SwitchOnRebuild index used = long delay before indexing ends = expected delay. Solution either disable checkForThreshold on used index, or just wait.
+1. Remote events are replayed slower than raised - publishing may take place using multiple threads on dedicated box, while CD is constantly is under load and processes remote events in single thread only -> inspecting last processes stamps in after/before memory snapshots would roughly show number of events per minute processed. Dynamic code profiles would explain the nature of time spend. `Caching.CacheKeyIndexingEnabled.*` settings were introduced to improve cache scavenge timings in exchange of additional RAM usage.
