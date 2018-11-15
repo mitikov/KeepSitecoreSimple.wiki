@@ -12,7 +12,7 @@ Although new data lives in the database, old one is still owns the show - must b
 
 ## Caching layers
 
-Looking an a simplified schema you should start understanding how funny it is to investigate causes of some content missing checking Sitecore logs only:
+Looking at a simplified schema, you should start understanding how funny it is to investigate causes of some content missing checking Sitecore logs only:
 
 ![caching_simplified](https://user-images.githubusercontent.com/14172414/48527997-07659080-e8c8-11e8-9f0a-ffc17cbf03af.png)
 
