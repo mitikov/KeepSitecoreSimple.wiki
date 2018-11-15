@@ -200,19 +200,19 @@ Followed by `!gcroot` command we'll get an understanding which object owns the d
 
 ![root_for_old_content](https://user-images.githubusercontent.com/14172414/48470022-4560a700-e82b-11e8-9b98-1550b180f5fc.PNG)
 
-[In-memory application code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Loading-application-code-from-Memory-Dump) can be re-generated from snapshot and cache cleanup algorigthms questioned.
+[In-memory application code](https://github.com/mitikov/KeepSitecoreSimple/wiki/Loading-application-code-from-Memory-Dump) can be re-generated from snapshot and cache cleanup algorithms questioned.
 
 ## BONUS - typical reasons
 
-To show my appreciation of you reading all the way to here, I'll give a list of scenarios known to me:
+I'm giving a list of scenarios known to me to show my appreciation of you reading all the article:
 
 1. `EnableEventQueues` setting is `false` in Sitecore configuration = remote events are not replayed = nobody clears in-memory cache
-1. Multiple servers with same `InstanceName` = remote event is marked as processed by instance = another one with same name will skip it = old data remains in process memory. Leaving non-blank `InstanceName` setting in Azure WebApps with enabled autoscaling = problem.
-1. [Multiple worker processeses](https://stackoverflow.com/questions/2151251/asp-net-web-garden-how-many-worker-processes-do-i-need) (`Application pool` -> `Advanced Settings` -> `Maximum Worker Processes`) = previous, but tricker to detect. Should you have a single CD and phantom cache problems, I'd suggest double check this point.
-1. Last processed timestamp in `Properties` table is set to a crazy high value, thereby causing new events not to be picked - before/after memory snapshot would indicate that; solution is to remove keys with `_lastProcessed` from Properties table & restart application.
+1. Multiple servers with same `InstanceName` = remote event is marked as processed by instance = another one with the same name will skip it = old data remains in process memory. Leaving non-blank `InstanceName` setting in Azure WebApps with enabled autoscaling = problem.
+1. [Multiple worker processeses](https://stackoverflow.com/questions/2151251/asp-net-web-garden-how-many-worker-processes-do-i-need) (`Application pool` -> `Advanced Settings` -> `Maximum Worker Processes`) = previous, but trickier to detect. Should you have a single CD and phantom cache problems, I'd suggest double check this point.
+1. Last processed timestamp in `Properties` table is set to a crazy high value, thereby causing new events not to be picked - before/after memory snapshot would indicate that; the solution is to remove keys with `_lastProcessed` from Properties table & restart an application.
 1. Custom sites not added to the `HtmlCacheClearer` list - just add it.
 1. Index-dependent component does not have `clear on index update` set - thus HTML cache gets populated before index update job finishes - just add it.
-1. Too many changes (> configured index rebuild threshold) published = full index rebuild + SwitchOnRebuild index used = long delay before indexing ends = expected delay. Solution either disable checkForThreshold on the used index, or just wait.
+1. Too many changes (> configured index rebuild threshold) published = full index rebuild + SwitchOnRebuild index used = long delay before indexing ends = expected delay. The solution either disable checkForThreshold on the used index or just wait. Dynamic code profile would show if any computed field consumes much time.
 1. Remote events are replayed slower than raised - publishing may take place using multiple threads on the dedicated box, while CD is constantly is under load and processes remote events in a single thread only -> inspecting last processes stamps in after/before memory snapshots would roughly show the number of events per minute processed. Dynamic code profiles would explain the nature of wallclock time consumption. `Caching.CacheKeyIndexingEnabled.*` settings were introduced to improve cache scavenge timings in exchange for additional RAM usage.
-1. Custom caching layer used - you'll be able to locate obsolete data in memory snapshots + `gcroot` will highlight your object in the chain
-1. Exceptions in custom handlers preventing further event subscribers from doing their part - dynamic code profile records `Exception` events + exceptions are written to logs
+1. Custom caching layer used - you'll be able to locate obsolete data in memory snapshots + `gcroot` will highlight your object in the chain.
+1. Exceptions in custom handlers preventing further event subscribers from doing their part - dynamic code profile records `Exception` events + exceptions are written to logs.
