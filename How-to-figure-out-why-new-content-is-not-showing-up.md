@@ -1,6 +1,6 @@
 ### Storyline
 
-Despite new content was successfully to the live site, old data is still shown.
+Despite new content was successfully published to the live site, old data is still shown.
 
 ![why old](https://user-images.githubusercontent.com/14172414/48403114-2ea54c00-e768-11e8-8b86-db2c4c04886d.jpg)
 
