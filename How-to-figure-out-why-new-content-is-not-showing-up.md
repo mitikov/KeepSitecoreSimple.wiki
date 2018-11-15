@@ -4,7 +4,7 @@ Despite new content was successfully published to the live site, old data is sti
 
 ![why old](https://user-images.githubusercontent.com/14172414/48403114-2ea54c00-e768-11e8-8b86-db2c4c04886d.jpg)
 
-Although new data lives in the database, old one is still owns the show - must be cached somewhere around. The article has a few major parts:
+Although new data lives in the database, old one still owns the show - must be cached somewhere around! The article has a few major parts:
 
 1. [Describe caching layers](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-figure-out-why-new-content-is-not-showing-up#caching-layers)
 1. [Check which layer stores obsolete content](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-figure-out-why-new-content-is-not-showing-up#checking-which-layer-stores-obsolete-content)
