@@ -160,7 +160,7 @@ Game plan:
 1. Trigger publish from CM and start collection of performance profile on CD
 1. Stop dynamic profiling ~30 seconds after publishing is over
 1. Collect [a full memory snapshot of Sitecore](https://kb.sitecore.net/articles/758511) from CD server to be compared with 'before'
-1. Navigate to the 'faulting' page that shows 'obsolete' content and save its markup to HTML
+1. Navigate to the 'faulting' page that shows 'obsolete' content and save its markup to HTML file (will use it to locate cached markup in memory snapshots)
 1. Make a screenshot of the page and highlight the area with 'old' content
 1. Collect the content of the publishing target 'EventQueue' table -> SELECT * FROM [EventQueue] ORDER BY [Stamp] DESC
 1. Grab Sitecore logs + configs generated/used during test from CM and CD
