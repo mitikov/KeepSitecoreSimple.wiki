@@ -9,6 +9,7 @@ Although new data lives in the database, old one is still owns the show - must b
 1. [Describe caching layers](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-figure-out-why-new-content-is-not-showing-up#caching-layers)
 1. [Check which layer stores obsolete content](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-figure-out-why-new-content-is-not-showing-up#checking-which-layer-stores-obsolete-content)
 1. [Collect sufficient data set to track the cause](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-figure-out-why-new-content-is-not-showing-up#collecting-diagnostic-data)
+1. [Investigating the collected data](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-figure-out-why-new-content-is-not-showing-up#investigation-part)
 
 ## Caching layers
 
