@@ -13,7 +13,7 @@ Although new data lives in the database, old one still owns the show - must be c
 
 ## Caching layers
 
-Looking at a simplified schema, you should start understanding how funny it is to investigate causes of some content missing checking Sitecore logs only:
+Looking at a simplified schema, you should start understanding how funny it is to investigate the causes of some content missing checking Sitecore logs only:
 
 ![caching_simplified](https://user-images.githubusercontent.com/14172414/48527997-07659080-e8c8-11e8-9f0a-ffc17cbf03af.png)
 
@@ -130,11 +130,11 @@ Alternatively you can temporary [disable Kernel/User caching layer](https://docs
 
 `</system.webServer>`
 
-Should caching be the culprit, it would constantly bother you and would be identified during development stage.
+Should caching be the culprit, it would constantly bother you and would be identified during the development stage.
 
 ### ASP.NET Output cache
 
-ASP.NET output caching will unlikely be culprit as Sitecore does not support it - as old data always shown.
+ASP.NET output caching will unlikely be a culprit as Sitecore does not support it - as old data always shown.
 
 Nevertheless, you still could hunt for `OutputCacheAttribute` usages in your project.
 
@@ -142,13 +142,13 @@ Nevertheless, you still could hunt for `OutputCacheAttribute` usages in your pro
 
 Sitecore caching layer can be cleaned via `sitecore/admin/cache.aspx` page.
 
-If manual cache scavenge helps, obsolete data left in cache.
+If manual cache scavenge helps, obsolete data was in cache.
 
 ### Indexing engine
 
 By default, indexing queries are written into the Search log - one can locate query and replay it via search engine UI (Azure Search Portal/Solr Admin/Luke).
 
-Alternatively in Content Editor you can navigate to newly published item in publishing target database (web), and trigger `Re-Index Tree` from `Developer` ribbon (hidden by default -> right click in empty ribbon space to bring it up).
+Alternatively, in Content Editor you can navigate to the newly published item in publishing target database (web), and trigger `Re-Index Tree` from `Developer` ribbon (hidden by default -> right click in empty ribbon space to bring it up).
 
 ## Collecting diagnostic data 
 
@@ -189,9 +189,9 @@ We'll [extract in-memory last processed timestamp](https://github.com/mitikov/Me
 
 Should in-memory stamp be smaller than our item Event = eventQueue processing lag = [processing speed should be checked via PerfView profile](https://github.com/mitikov/KeepSitecoreSimple/wiki/How-to-investigate-slowness-with-PerfView)
 
-We'll take a look at cases when in-memory stamp is larger, meaning obsolete data left in some caching layer.
+We'll check in-memory stamp is larger scenario = obsolete data left in some caching layer, main - question which one?
 
-### Find match in memory
+### Find a cached match in memory
 
 An old content (markup) is to be located by string match in memory snapshot:
 
@@ -207,9 +207,9 @@ Followed by `!gcroot` command we'll get an understanding which object owns the d
 
 I'm giving a list of scenarios known to me to show my appreciation of you reading all the article:
 
-1. `EnableEventQueues` setting is `false` in Sitecore configuration = remote events are not replayed = nobody clears in-memory cache
+1. `EnableEventQueues` setting is `false` in Sitecore configuration = remote events are not replayed = nobody clears in-memory cache.
 1. Multiple servers with same `InstanceName` = remote event is marked as processed by instance = another one with the same name will skip it = old data remains in process memory. Leaving non-blank `InstanceName` setting in Azure WebApps with enabled autoscaling = problem.
-1. [Multiple worker processeses](https://stackoverflow.com/questions/2151251/asp-net-web-garden-how-many-worker-processes-do-i-need) (`Application pool` -> `Advanced Settings` -> `Maximum Worker Processes`) = previous, but trickier to detect. Should you have a single CD and phantom cache problems, I'd suggest double check this point.
+1. [Multiple worker processes](https://stackoverflow.com/questions/2151251/asp-net-web-garden-how-many-worker-processes-do-i-need) (`Application pool` -> `Advanced Settings` -> `Maximum Worker Processes`) = previous, but trickier to detect. Should you have a single CD and phantom cache problems, I'd suggest double check this point.
 1. Last processed timestamp in `Properties` table is set to a crazy high value, thereby causing new events not to be picked - before/after memory snapshot would indicate that; the solution is to remove keys with `_lastProcessed` from Properties table & restart an application.
 1. Custom sites not added to the `HtmlCacheClearer` list - just add it.
 1. Index-dependent component does not have `clear on index update` set - thus HTML cache gets populated before index update job finishes - just add it.
