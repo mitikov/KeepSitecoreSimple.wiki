@@ -10,24 +10,26 @@ The article has a few major parts:
 
 1. Describe caching layers 
 1. Checking which layer stores obsolete content
-1. Collect sufficient data set to track the
+1. Collect sufficient data set to track the cause
 
 ## Caching layers
 
 ### HTTP caching 
 Browser [caches whatever it is asked to](https://tools.ietf.org/html/rfc7234#section-5.2) (f.e. headers like [Cache-Control](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields)).
 
-Request `https://doc.sitecore.net` from [Fiddler composer](https://github.com/mitikov/KeepSitecoreSimple/wiki/When-Fiddler) to see an example:
+Requesting `https://doc.sitecore.net` from [Fiddler composer](https://github.com/mitikov/KeepSitecoreSimple/wiki/When-Fiddler) is a good example:
 
 ![sample](https://user-images.githubusercontent.com/14172414/48404166-abd1c080-e76a-11e8-93ec-76e4896234dc.PNG)
 
-Being a part of HTTP protocol definition, the header could be processed by any network device (f.e. proxy).
+Being a part of HTTP protocol definition, the header could be understood and cached by any network device (f.e. proxy).
 
 ### CDN caching 
 
 CDN stands for content delivery network and usually acts as a caching layer for media (videos, images)...
 
-No matter how fast your server hard drive is, it still has limited speed. Content delivery network logically is an additional drive with almost infinite speed.
+No matter how fast your server hard drive is, it still has limited speed. Content delivery network logically is an additional drive with almost infinite speed: 
+
+![CDN_Picture](https://user-images.githubusercontent.com/14172414/48524383-0a0db900-e8bb-11e8-9ffd-453268c47975.jpg)
 
 Since CDN knows nothing about content change, it would keep on serving old content.
 
