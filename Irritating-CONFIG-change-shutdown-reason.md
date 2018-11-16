@@ -21,7 +21,7 @@ We'll use [Process Monitor](https://docs.microsoft.com/en-us/sysinternals/downlo
 1. `Filter` menu -> select `Drop Filtered Events` not to consume clog RAM with useless events
 1. `File` -> `Backing Files` -> use named file (will accumulate all write occurrences)
 1. Leave only `File System Activity` selected in icons on top
-1 `Tools` -> `Filter` -> Add new rules:
+1. `Tools` -> `Filter` -> Add new rules:
 
 
  `Category` `is not` `Write` then `Exclude`
