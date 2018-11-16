@@ -42,11 +42,11 @@ Start capturing (`CTRL+E`) to start the hunt.
 
 ![write_sample](https://user-images.githubusercontent.com/14172414/48614513-65c66800-e9c9-11e8-8d83-addc48ccce06.PNG)
 
-If event is logged - all good, can be moved to `faulting` environment.
-Double-click on event to see the stack trace causing the change.
+If an event is logged - all good, can be moved to `faulting` environment.
+Double-click on the event to see the stack trace causing the change.
 
 ## Usage
 
-Once your application restarted for no good reason, you can locate the offensive process from `backing` file.
+Once your application restarted for no good reason, you can locate the offensive process from `backing` file picked in the fourth step.
 
 [Troubleshooting with the Windows Sysinternals Tools](https://www.amazon.com/Troubleshooting-Windows-Sysinternals-Tools-Russinovich-ebook/dp/B01MAU3YND) book is much recommended to be read as shows great techniques to investigate unexpected behaviors.
