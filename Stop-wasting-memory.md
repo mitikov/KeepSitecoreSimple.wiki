@@ -10,10 +10,9 @@ What if one third of your app memory was wasted? Meaning you did not have to sac
 
 ### No way.
 
-Sounds too good to be truth, right? 
+Sounds too good to be the truth, right? 
 
-
-You also should not trust everything that is written in web without a proof, but not this time (clickable):
+You should not trust everything that is written on the web without proof (clickable):
 
 [![proof_less_memory_consumed_in_reality](https://user-images.githubusercontent.com/14172414/54039958-e73a4400-41cc-11e9-8106-9659c23f9cb8.jpg)](https://user-images.githubusercontent.com/14172414/54039958-e73a4400-41cc-11e9-8106-9659c23f9cb8.jpg)
 
