@@ -2,9 +2,9 @@
 
 When was the last time your machine ran out of RAM turning your work into slow motion nightmare? 
 
-Recall the dark day you shutted down apps bringing joy into your life (Spotify, cats memes...) with an illusive hope of having sufficient RAM for mainstream work tasks...
+Recall the dark day you shut down Spotify, cats memes with an illusive hope of having sufficient RAM for mainstream work tasks...
 
-What if one third of your app memory was wasted? Meaning you did not have to sacrifice that much and still could work with dignity.
+What if one-third of your app memory was wasted? Meaning you did not have to sacrifice that much and still could have worked with dignity.
 
 ![memory_waste](https://user-images.githubusercontent.com/14172414/54039091-b6f1a600-41ca-11e9-9021-3454896d6c22.jpg)
 
