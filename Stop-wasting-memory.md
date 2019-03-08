@@ -1,6 +1,6 @@
 ## Bait to make you read this one
 
-When was the last time your machine ran out of RAM turning your work into slow motion? 
+When was the last time your machine ran out of RAM turning your work into slow motion nightmare? 
 
 Recall the dark day you shutted down apps bringing joy into your life (Spotify, cats memes...) with an illusive hope of having sufficient RAM for mainstream work tasks...
 
