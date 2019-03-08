@@ -4,7 +4,7 @@ When was the last time your machine ran out of RAM turning your work into slow m
 
 Recall the dark day you shutted down apps bringing joy into your life (Spotify, cats memes...) with an illusive hope of having sufficient RAM for mainstream work tasks...
 
-What if one third of your app memory was wasted? Meaning you did not have to sacrifice that much. Take your time digesting that...
+What if one third of your app memory was wasted? Meaning you did not have to sacrifice that much and still could work with dignity.
 
 ![memory_waste](https://user-images.githubusercontent.com/14172414/54039091-b6f1a600-41ca-11e9-9021-3454896d6c22.jpg)
 
@@ -13,9 +13,9 @@ What if one third of your app memory was wasted? Meaning you did not have to sac
 Sounds too good to be truth, right? 
 
 
-You also should not trust everything that is written in web without a proof, but not this time:
+You also should not trust everything that is written in web without a proof, but not this time (clickable):
 
-![proof_less_memory_consumed_in_reality](https://user-images.githubusercontent.com/14172414/54039958-e73a4400-41cc-11e9-8106-9659c23f9cb8.jpg)
+[![proof_less_memory_consumed_in_reality](https://user-images.githubusercontent.com/14172414/54039958-e73a4400-41cc-11e9-8106-9659c23f9cb8.jpg)](https://user-images.githubusercontent.com/14172414/54039958-e73a4400-41cc-11e9-8106-9659c23f9cb8.jpg)
 
 ## How?
 
@@ -116,3 +116,9 @@ Resulting snapshots were dropped to [dotMemory](https://www.jetbrains.com/dotmem
 A) Interning functionality runs on [object pool](https://en.wikipedia.org/wiki/Object_pool_pattern) design pattern that will pre-allocate large arrays to avoid expensive/blocking in-memory growth. 
 
 B) .NET processes do not like giving back memory with no reason. The process size may look huge, while internal GC heaps will be almost empty. Process will count on conquered memory for further allocations requests.
+
+## Lesson learnt
+
+Immutable data types allow re-using already obtained values => reducing count of objects in application.
+
+The provided example highlights interning truncates ~3.25 million objects from memory (~30 % of total heap count).
