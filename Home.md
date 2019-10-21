@@ -1,3 +1,5 @@
+# Content is migrated to [making-it-faster.blog](https://making-it-faster.blog/blog/)
+
 ## Memory Dumps stuff
 
 ### General
