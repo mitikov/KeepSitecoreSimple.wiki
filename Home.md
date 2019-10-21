@@ -1,5 +1,7 @@
 # Content is migrated to [making-it-faster.blog](https://making-it-faster.blog/blog/)
 
+This blog will be archived as soon as migration is over.
+
 ## Memory Dumps stuff
 
 ### General
